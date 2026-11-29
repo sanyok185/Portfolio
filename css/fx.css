@@ -6,25 +6,16 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* ===== Ретро-рух: без плавних «пливучих» ефектів, усе сходинками, як в інтерфейсах 90-х ===== */
-/* Заголовок друкується по літерах */
-.fx .hero .h1:not(.tw-ready) { visibility: hidden; }
-.tw-w { display: inline-block; white-space: nowrap; }
-.fx .tw-c { visibility: hidden; animation: tw-show 0s linear forwards; animation-delay: calc(var(--i) * 45ms + 200ms); }
-@keyframes tw-show { to { visibility: visible; } }
-/* Курсор з'являється, коли текст надруковано */
-.fx .h1 .tw-caret { visibility: hidden; animation: tw-show 0s linear forwards, tw-blink 1s steps(1) infinite; animation-delay: var(--tw-end, 1.4s), var(--tw-end, 1.4s); }
-.fx .h1 .acc { background-size: 0% 84%; animation: tw-mark var(--acc-len, .6s) steps(6) var(--acc-d, .4s) forwards; }
-@keyframes tw-mark { to { background-size: 100% 84%; } }
-/* Решта першого екрана з'являється після друку, коротким «миганням» */
-.fx .hero-copy > :not(.h1) { clip-path: inset(0 0 100% 0); animation: fx-load .4s steps(5) forwards; animation-delay: var(--tw-end, 1.4s); }
-.fx .hero-copy > :nth-child(3) { animation-delay: calc(var(--tw-end, 1.4s) + .12s); }
-.fx .hero-copy > :nth-child(4) { animation-delay: calc(var(--tw-end, 1.4s) + .24s); }
+/* Перший екран довантажується блоками зверху вниз */
+.fx .hero-copy > * { clip-path: inset(0 0 100% 0); animation: fx-load .45s steps(6) forwards; animation-delay: .15s; }
+.fx .hero-copy > :nth-child(2) { animation-delay: .45s; }
+.fx .hero-copy > :nth-child(3) { animation-delay: .7s; }
+.fx .hero-copy > :nth-child(4) { animation-delay: .9s; }
 @keyframes fx-blink-in { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: .3; } 100% { opacity: 1; } }
 @keyframes fx-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-/* Підписи секцій: «> назва_» з курсором */
+/* Підписи секцій: «> назва» */
 .tag::before { content: ">"; color: var(--hl); font-weight: 700; }
-.tag::after { content: ""; width: .6em; height: 2px; margin-left: -6px; align-self: flex-end; margin-bottom: .25em; background: var(--y); animation: tw-blink 1s steps(1) infinite; }
 
 
 
@@ -91,12 +82,6 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 /* Без нумерації: лишаємо тільки смугу прогресу галереї */
 #works.fx-hs .hs-idx, #works.fx-hs .hs-num, #works.fx-hs .hs-total { display: none; }
 
-@media (prefers-reduced-motion: reduce) { .tag::after { animation: none; } }
-
-/* Заголовки секцій і підписи: друк по літерах при появі */
-.fx .tw-scroll .tw-c { visibility: hidden; }
-.fx .tw-scroll.fx-in .tw-c { animation: tw-show 0s linear forwards; animation-delay: calc(var(--i) * 28ms); }
-.fx .tag.tw-scroll.fx-in .tw-c { animation-delay: calc(var(--i) * 40ms); }
 
 /* Блоки «довантажуються» зверху вниз сходинками, як картинка через модем */
 @keyframes fx-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
