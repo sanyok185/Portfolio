@@ -3,7 +3,6 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const html = document.documentElement;
   html.classList.add('fx');
-  const lerp = (a, b, t) => a + (b - a) * t;
 
   // Заголовки секцій: слова виїжджають з-під маски
   document.querySelectorAll('.h2, .final-h').forEach((el) => {
@@ -77,20 +76,4 @@
   );
   document.querySelectorAll('.rv, .fx-split, .timeline, .word').forEach((el) => io.observe(el));
 
-  // Біжучий рядок трохи прискорюється від швидкості скролу
-  const track = document.querySelector('.marquee-track');
-  const marqueeAnim = track?.getAnimations?.()[0];
-  if (marqueeAnim) {
-    let lastY = window.scrollY;
-    let vel = 0;
-    const onFrame = () => {
-      const y = window.scrollY;
-      vel = lerp(vel, y - lastY, 0.12);
-      lastY = y;
-      const rate = 1 + Math.min(Math.abs(vel) * 0.2, 4);
-      marqueeAnim.playbackRate = vel < -0.5 ? -rate : rate;
-      requestAnimationFrame(onFrame);
-    };
-    requestAnimationFrame(onFrame);
-  }
 })();

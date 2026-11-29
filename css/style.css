@@ -84,20 +84,13 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .tag-n { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; font-weight: 700; color: var(--ink); background: var(--y); }
 
 /* ===== Hero ===== */
-.hero { position: relative; padding: clamp(56px, 9vw, 120px) 0 clamp(48px, 6vw, 80px); }
+.hero { position: relative; padding: clamp(56px, 9vw, 120px) 0 clamp(56px, 8vw, 110px); border-bottom: 1px solid var(--line); }
 .hero-in { display: block; }
 .hero-copy { max-width: 1100px; }
 .h1 { margin: 0 0 32px; font: 900 clamp(44px, 9vw, 132px)/1 var(--f-d); letter-spacing: -0.045em; text-transform: uppercase; color: var(--strong); }
 .h1 .acc { color: var(--ink); background: linear-gradient(var(--y), var(--y)) 0 60% / 100% 84% no-repeat; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lead { margin: 0 0 36px; max-width: 34em; font-size: clamp(18px, 1.6vw, 21px); color: var(--text); }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* ===== Marquee ===== */
-.marquee { overflow: hidden; background: var(--y); color: var(--ink); }
-.marquee-track { display: flex; gap: 40px; width: max-content; padding: 16px 0; animation: run 40s linear infinite; }
-.marquee-item { display: inline-flex; align-items: center; gap: 40px; font: 800 24px var(--f-d); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
-.marquee-item::after { content: ""; width: 10px; height: 10px; background: var(--ink); transform: rotate(45deg); }
-@keyframes run { to { transform: translateX(-50%); } }
 
 /* ===== Sections ===== */
 .sec { padding: var(--sec-y) 0; }
@@ -461,7 +454,6 @@ html { scrollbar-color: #ffd400 #0a0a0a; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
   .hdr, .mnav, .menu-open .mnav, .lang-thumb, .ts-thumb, .btn, .win, .cs-list, .cs.open .cs-list { transition: none; }
   .faq-item::details-content { transition: none; }
   .lead-modal[open] .lead-box, .lead-modal.closing .lead-box { animation: none; }

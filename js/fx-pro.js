@@ -63,20 +63,6 @@
     if (e.persisted) wipe.classList.remove('is-enter', 'is-cover', 'is-leave');
   });
 
-  /* ---------- Дві схрещені стрічки замість одного біжучого рядка ---------- */
-  const marquee = document.querySelector('.marquee');
-  let ribbon2Anim = null;
-  if (marquee) {
-    const wrap = document.createElement('div');
-    wrap.className = 'fx-ribbons';
-    marquee.before(wrap);
-    const clone = marquee.cloneNode(true);
-    clone.classList.add('fx-ribbon-2');
-    wrap.append(clone, marquee);
-    marquee.classList.add('fx-ribbon-1');
-    ribbon2Anim = clone.querySelector('.marquee-track')?.getAnimations?.()[0] || null;
-  }
-
   /* ---------- Роботи: горизонтальна галерея, що крутиться скролом ---------- */
   const works = document.getElementById('works');
   const wins = works?.querySelector('.wins');
@@ -245,19 +231,6 @@
     });
   };
 
-  /* ---------- Другий рядок стрічки: швидкість від скролу ---------- */
-  let lastY = window.scrollY;
-  let vel = 0;
-  const ribbonFrame = () => {
-    const y = window.scrollY;
-    vel = lerp(vel, y - lastY, 0.12);
-    lastY = y;
-    if (ribbon2Anim) {
-      const rate = 1 + Math.min(Math.abs(vel) * 0.35, 8);
-      ribbon2Anim.playbackRate = vel < -0.5 ? -rate : rate;
-    }
-  };
-
   /* ---------- Розділи сторінки: для активного пункту меню і скролбара ---------- */
   const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
   const sections = [{ el: document.body, label: isEn ? 'Top' : 'Початок', top: 0, link: null }];
@@ -398,7 +371,6 @@
     hsFrame();
     aboutFrame();
     tlFrame();
-    ribbonFrame();
     spyFrame();
     railFrame();
     requestAnimationFrame(loop);
