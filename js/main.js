@@ -18,7 +18,7 @@ const toggleTheme = (e) => {
     document.startViewTransition(apply).ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-        { duration: 750, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' }
+        { duration: 480, easing: 'steps(8)', pseudoElement: '::view-transition-new(root)' }
       );
     });
   } else {

@@ -5,30 +5,38 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
 
-/* Перший екран: блоки з'являються по черзі */
-.fx .hero-copy > * { opacity: 0; transform: translateY(24px); animation: fx-up .8s var(--ease) forwards; }
-.fx .hero-copy > :nth-child(2) { animation-delay: .12s; }
-.fx .hero-copy > :nth-child(3) { animation-delay: .22s; }
-@keyframes fx-up { to { opacity: 1; transform: none; } }
+/* ===== Ретро-рух: без плавних «пливучих» ефектів, усе сходинками, як в інтерфейсах 90-х ===== */
+/* Заголовок друкується по літерах */
+.fx .hero .h1:not(.tw-ready) { visibility: hidden; }
+.tw-w { display: inline-block; white-space: nowrap; }
+.fx .tw-c { visibility: hidden; animation: tw-show 0s linear forwards; animation-delay: calc(var(--i) * 45ms + 200ms); }
+@keyframes tw-show { to { visibility: visible; } }
+/* Курсор з'являється, коли текст надруковано */
+.fx .h1 .tw-caret { visibility: hidden; animation: tw-show 0s linear forwards, tw-blink 1s steps(1) infinite; animation-delay: var(--tw-end, 1.4s), var(--tw-end, 1.4s); }
+.fx .h1 .acc { background-size: 0% 84%; animation: tw-mark var(--acc-len, .6s) steps(6) var(--acc-d, .4s) forwards; }
+@keyframes tw-mark { to { background-size: 100% 84%; } }
+/* Решта першого екрана з'являється після друку, коротким «миганням» */
+.fx .hero-copy > :not(.h1) { clip-path: inset(0 0 100% 0); animation: fx-load .4s steps(5) forwards; animation-delay: var(--tw-end, 1.4s); }
+.fx .hero-copy > :nth-child(3) { animation-delay: calc(var(--tw-end, 1.4s) + .12s); }
+.fx .hero-copy > :nth-child(4) { animation-delay: calc(var(--tw-end, 1.4s) + .24s); }
+@keyframes fx-blink-in { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: .3; } 100% { opacity: 1; } }
+@keyframes fx-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-/* Заголовки секцій: слова виїжджають з-під маски */
-.fx-wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.fx-wi { display: inline-block; transform: translateY(105%); transition: transform .8s var(--ease); transition-delay: calc(var(--i) * 50ms); }
-.fx-in .fx-wi { transform: none; }
+/* Підписи секцій: «> назва_» з курсором */
+.tag::before { content: ">"; color: var(--hl); font-weight: 700; }
+.tag::after { content: ""; width: .6em; height: 2px; margin-left: -6px; align-self: flex-end; margin-bottom: .25em; background: var(--y); animation: tw-blink 1s steps(1) infinite; }
 
-/* Поява блоків при скролі */
-.fx .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
-.fx .rv.fx-in { opacity: 1; transform: none; }
+
 
 /* Шторка між мовами: суцільний жовтий */
 html.fx-pt::after { content: ""; position: fixed; inset: 0; z-index: 10002; background: #ffd400; }
 .fx-wipe { position: fixed; inset: 0; z-index: 10001; pointer-events: none; display: flex; align-items: center; justify-content: center; background: #ffd400; clip-path: inset(100% 0 0 0); }
 .fx-wipe-logo { font: 900 clamp(36px, 8vw, 110px)/1 "Inter Tight", Inter, sans-serif; letter-spacing: -0.05em; text-transform: uppercase; color: #0a0a0a; opacity: 0; transition: opacity .3s; }
 .fx-wipe-logo b { font-weight: 900; }
-.fx-wipe.is-enter { pointer-events: all; animation: fx-wipe-in .5s cubic-bezier(.76, 0, .24, 1) forwards; }
+.fx-wipe.is-enter { pointer-events: all; animation: fx-wipe-in .45s steps(6) forwards; }
 .fx-wipe.is-enter .fx-wipe-logo { opacity: 1; transition-delay: .15s; }
 .fx-wipe.is-cover { clip-path: inset(0 0 0 0); }
-.fx-wipe.is-leave { animation: fx-wipe-out .7s cubic-bezier(.76, 0, .24, 1) .05s forwards; }
+.fx-wipe.is-leave { animation: fx-wipe-out .5s steps(6) .05s forwards; }
 @keyframes fx-wipe-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fx-wipe-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
@@ -54,7 +62,7 @@ html.fx-pt::after { content: ""; position: fixed; inset: 0; z-index: 10002; back
 
 /* Велике слово у футері */
 .fx .word { overflow: visible; overflow-x: clip; display: flex; }
-.fx .word .fx-l { display: inline-block; transform: translateY(100%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 35ms); }
+.fx .word .fx-l { display: inline-block; transform: translateY(100%); transition: transform .4s steps(4); transition-delay: calc(var(--i) * 35ms); }
 .fx .word.fx-in .fx-l { transform: none; }
 
 /* Кругова зміна теми */
@@ -82,3 +90,16 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 /* Без нумерації: лишаємо тільки смугу прогресу галереї */
 #works.fx-hs .hs-idx, #works.fx-hs .hs-num, #works.fx-hs .hs-total { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .tag::after { animation: none; } }
+
+/* Заголовки секцій і підписи: друк по літерах при появі */
+.fx .tw-scroll .tw-c { visibility: hidden; }
+.fx .tw-scroll.fx-in .tw-c { animation: tw-show 0s linear forwards; animation-delay: calc(var(--i) * 28ms); }
+.fx .tag.tw-scroll.fx-in .tw-c { animation-delay: calc(var(--i) * 40ms); }
+
+/* Блоки «довантажуються» зверху вниз сходинками, як картинка через модем */
+@keyframes fx-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+/* до появи блок прихований через visibility, щоб браузер бачив його розмір і знав, коли він на екрані */
+.fx .rv:not(.fx-in) { visibility: hidden; }
+.fx .rv.fx-in { animation: fx-load .5s steps(6) both; animation-delay: calc(var(--d, 0) * 120ms + 150ms); }
