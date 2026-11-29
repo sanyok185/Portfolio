@@ -1,169 +1,89 @@
-/* ===== FX: анімації з вау-ефектом. Вмикаються лише коли JS додав .fx на <html> ===== */
+/* ===== Рух. Вмикається, лише коли на <html> є клас .fx ===== */
 
+/* Плавний скрол (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
 
-/* Hero: canvas з точками + аврора, що йде за курсором */
-.fx .hero-grid { opacity: .5; }
-.fx-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fx-aurora { position: absolute; width: 720px; height: 720px; left: 0; top: 0; margin: -360px 0 0 -360px; border-radius: 50%; pointer-events: none; filter: blur(80px); opacity: .55; background: conic-gradient(from 0deg, #146ef5, #8b5cf6, #ec4899, #22d3ee, #146ef5); animation: fx-spin 14s linear infinite; will-change: transform; }
-.pf.light .fx-aurora { opacity: .28; }
-@keyframes fx-spin { to { rotate: 360deg; } }
-
-/* Заголовок hero: літери вилітають у 3D */
-.fx .h1 { perspective: 900px; }
-.fx-w { display: inline-block; white-space: nowrap; }
-.fx-ch { display: inline-block; opacity: 0; transform: translateY(.9em) rotateX(-90deg) scale(.8); transform-origin: 50% 100%; filter: blur(8px); animation: fx-char 1s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(var(--i) * 28ms + 150ms); }
-@keyframes fx-char { to { opacity: 1; transform: none; filter: blur(0); } }
-.fx .h1 .acc.fx-grad { background: linear-gradient(100deg, #146ef5 0%, #8b5cf6 25%, #ec4899 50%, #8b5cf6 75%, #146ef5 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-flow 6s linear infinite; }
-@keyframes fx-flow { to { background-position: -300% 0; } }
-@keyframes fx-flow2 { to { background-position: -200% 0; } }
-.fx .hero .lead, .fx .hero-btns { opacity: 0; transform: translateY(24px); animation: fx-up .9s cubic-bezier(.16, 1, .3, 1) forwards; }
-.fx .hero .lead { animation-delay: .9s; }
-.fx .hero-btns { animation-delay: 1.05s; }
+/* Перший екран: блоки з'являються по черзі */
+.fx .hero-copy > * { opacity: 0; transform: translateY(24px); animation: fx-up .8s var(--ease) forwards; }
+.fx .hero-copy > :nth-child(2) { animation-delay: .12s; }
+.fx .hero-copy > :nth-child(3) { animation-delay: .22s; }
 @keyframes fx-up { to { opacity: 1; transform: none; } }
 
 /* Заголовки секцій: слова виїжджають з-під маски */
 .fx-wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.fx-wi { display: inline-block; transform: translateY(110%) rotate(6deg); transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 60ms); }
+.fx-wi { display: inline-block; transform: translateY(105%); transition: transform .8s var(--ease); transition-delay: calc(var(--i) * 50ms); }
 .fx-in .fx-wi { transform: none; }
 
 /* Поява блоків при скролі */
-.fx .rv { opacity: 0; transform: translateY(48px) scale(.97); filter: blur(6px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform 1s cubic-bezier(.16, 1, .3, 1), filter .9s; transition-delay: calc(var(--d, 0) * 90ms); }
-.fx .rv.fx-in { opacity: 1; transform: none; filter: none; }
-.fx .win.rv { clip-path: inset(12% 8% 12% 8% round 16px); transition-property: opacity, transform, filter, clip-path; }
-.fx .win.rv.fx-in { clip-path: inset(0 0 0 0 round 16px); }
+.fx .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
+.fx .rv.fx-in { opacity: 1; transform: none; }
 
+/* Шторка між мовами: суцільний жовтий */
+html.fx-pt::after { content: ""; position: fixed; inset: 0; z-index: 10002; background: #ffd400; }
+.fx-wipe { position: fixed; inset: 0; z-index: 10001; pointer-events: none; display: flex; align-items: center; justify-content: center; background: #ffd400; clip-path: inset(100% 0 0 0); }
+.fx-wipe-logo { font: 900 clamp(36px, 8vw, 110px)/1 "Inter Tight", Inter, sans-serif; letter-spacing: -0.05em; text-transform: uppercase; color: #0a0a0a; opacity: 0; transition: opacity .3s; }
+.fx-wipe-logo b { font-weight: 900; }
+.fx-wipe.is-enter { pointer-events: all; animation: fx-wipe-in .5s cubic-bezier(.76, 0, .24, 1) forwards; }
+.fx-wipe.is-enter .fx-wipe-logo { opacity: 1; transition-delay: .15s; }
+.fx-wipe.is-cover { clip-path: inset(0 0 0 0); }
+.fx-wipe.is-leave { animation: fx-wipe-out .7s cubic-bezier(.76, 0, .24, 1) .05s forwards; }
+@keyframes fx-wipe-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fx-wipe-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
-/* Світло, що йде за курсором по картках + рамка-градієнт */
-.fx .pain, .fx .price, .fx .extra, .fx .final-box { position: relative; isolation: isolate; }
-.fx .pain::before, .fx .price::before, .fx .extra::before, .fx .final-box::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(20, 110, 245, .18), transparent 60%); }
-.fx .pain::after, .fx .price::after, .fx .extra::after, .fx .final-box::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #8b5cf6, #146ef5 40%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.fx .pain:hover::before, .fx .price:hover::before, .fx .extra:hover::before, .fx .final-box:hover::before,
-.fx .pain:hover::after, .fx .price:hover::after, .fx .extra:hover::after, .fx .final-box:hover::after { opacity: 1; }
-.fx .price.hot::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), transparent 60%); }
-.fx .price.hot::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #fff, transparent 70%); }
+/* Дві схрещені стрічки: жовта і чорна, як огороджувальна стрічка */
+.fx-ribbons { position: relative; padding: clamp(40px, 6vw, 72px) 0; overflow: hidden; }
+.fx-ribbons .marquee { position: relative; }
+.fx-ribbon-1 { z-index: 2; width: 112%; margin-left: -6%; rotate: -2deg; }
+.fx-ribbon-2 { position: absolute !important; z-index: 1; left: -6%; width: 112%; top: 50%; translate: 0 -50%; rotate: 2.6deg; background: #0a0a0a; color: #ffd400; border-top: 1px solid #ffd400; border-bottom: 1px solid #ffd400; }
+.fx-ribbon-2 .marquee-item::after { background: #ffd400; }
+.fx-ribbon-2 .marquee-track { animation-direction: reverse; }
 
+/* Роботи: горизонтальна галерея на десктопі */
+.hs-meta, .hs-idx { display: none; }
+#works.fx-hs { padding: 0; overflow-x: clip; scroll-margin-top: 0; }
+#works.fx-hs > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 68px; }
+#works.fx-hs .head { margin-bottom: 32px; }
+#works.fx-hs .wins { display: flex; gap: 28px; width: max-content; will-change: transform; }
+#works.fx-hs .win { flex: none; width: clamp(380px, min(40vw, calc((100vh - 420px) * 1.6)), 700px); }
+#works.fx-hs .win-view img { scale: 1.12; }
+#works.fx-hs .hs-idx { display: block; position: absolute; right: 18px; bottom: 18px; z-index: 2; padding: 2px 6px; font: 700 12px "JetBrains Mono", monospace; color: #0a0a0a; background: #ffd400; pointer-events: none; }
+#works.fx-hs .hs-meta { display: flex; align-items: center; gap: 16px; margin-top: 28px; font: 700 13px "JetBrains Mono", monospace; color: var(--strong); }
+.hs-bar { position: relative; width: 220px; height: 3px; background: var(--line); overflow: hidden; }
+.hs-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(.02); background: #ffd400; }
+.hs-total { color: var(--muted); }
+.hs-hint { margin-left: auto; font: 500 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); transition: opacity .3s; }
+.hs-meta.is-done .hs-hint { opacity: 0; }
 
-/* Картки робіт: 3D-нахил + відблиск */
-.fx .wins { perspective: 1200px; }
-.fx .win { transform-style: preserve-3d; position: relative; }
-.fx .win.fx-tilting { transition: transform .12s linear, border-color .35s, box-shadow .35s, opacity .9s, filter .9s, clip-path 1s; }
-.fx-glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s; mix-blend-mode: soft-light; background: radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .55), transparent 45%); }
-.fx .win:hover .fx-glare { opacity: 1; }
-.fx .win:hover .win-view img { transform: scale(1.08); }
+/* «Про мене»: слова проявляються під час читання */
+.fx-scrub .fx-sw { opacity: .2; transition: opacity .3s; }
+.fx-scrub .fx-sw.on { opacity: 1; }
 
-/* Біжучий рядок: нахиляється від швидкості скролу */
-.fx .marquee-track { will-change: transform; }
-.fx .marquee-item { transition: color .3s; }
-.fx .marquee-item:hover { color: var(--accent); }
-
-/* Кнопки: блиск, що пробігає + магніт */
-.fx .btn { position: relative; overflow: hidden; isolation: isolate; will-change: transform; }
-.fx .btn > *, .fx .tool > * { pointer-events: none; }
-
-
-/* Курсор: рідка крапля, лінза, «липка» рамка, бейдж з назвою проєкту */
-@property --cxa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.cx { position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .3s; }
-.cx.on { opacity: 1; }
-.cx-blob { position: absolute; inset: 0; filter: url(#fx-goo); transition: opacity .3s, transform .4s cubic-bezier(.16, 1, .3, 1); transform-origin: var(--ox, 50%) var(--oy, 50%); }
-.cx-blob span { position: absolute; left: 0; top: 0; border-radius: 50%; background: linear-gradient(135deg, #146ef5, #8b5cf6 60%, #ec4899); will-change: transform; }
-.cx-core { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .9); transition: opacity .25s, scale .3s cubic-bezier(.34, 1.56, .64, 1); will-change: transform; }
-.cx.down .cx-core { scale: 2.2; }
-.cx.down .cx-blob span:first-child { scale: .7; }
-
-/* Рамка на посиланнях */
-.cx-box { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; background: radial-gradient(140px circle at var(--lx, 50%) var(--ly, 50%), rgba(139, 92, 246, .2), rgba(20, 110, 245, .05) 70%); box-shadow: 0 12px 40px -6px rgba(20, 110, 245, .35); transition: opacity .25s, scale .25s; will-change: transform, width, height; }
-.cx-box i { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--cxa), #146ef5, #8b5cf6, #ec4899, #22d3ee, #146ef5); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: cx-spin 2.6s linear infinite; }
-@keyframes cx-spin { to { --cxa: 360deg; } }
-.cx-box::before, .cx-box::after { content: ""; position: absolute; width: 8px; height: 8px; border: 2px solid #ec4899; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
-.cx-box::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
-.cx-box::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
-.cx-box b { position: absolute; top: -10px; right: -10px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font: 700 11px/1 Inter, sans-serif; color: #fff; background: linear-gradient(135deg, #146ef5, #ec4899); box-shadow: 0 4px 12px rgba(236, 72, 153, .4); transform: scale(0); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
-.cx[data-mode="link"] .cx-box.has-icon b { transform: scale(1); }
-.cx.down .cx-box { scale: .96; }
-.cx.down .cx-box::before { transform: translate(3px, 3px); }
-.cx.down .cx-box::after { transform: translate(-3px, -3px); }
-
-/* Бейдж на роботах */
-.cx-badge { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; display: flex; align-items: center; justify-content: center; will-change: transform; }
-.cx-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; background: rgba(11, 12, 22, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transform: scale(0) rotate(-120deg); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 50px -10px rgba(139, 92, 246, .5); }
-.cx-badge text { font: 700 10px Unbounded, Inter, sans-serif; letter-spacing: .04em; fill: #fff; }
-.cx-arrow { position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #146ef5, #8b5cf6, #ec4899); color: #fff; font: 700 18px Inter, sans-serif; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) .05s; }
-.cx.down .cx-arrow { transform: scale(.8) !important; }
-
-/* Поля вводу, клік */
-.cx-beam { position: absolute; left: 0; top: 0; width: 2px; height: 26px; margin: -13px 0 0 -1px; border-radius: 2px; background: linear-gradient(#146ef5, #ec4899); opacity: 0; transition: opacity .2s; }
-.cx-spark { position: absolute; border-radius: 50%; background: linear-gradient(135deg, #146ef5, #ec4899); }
-.cx-ripple { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #8b5cf6; animation: cx-ripple .7s cubic-bezier(.16, 1, .3, 1) forwards; }
-@keyframes cx-ripple { to { transform: scale(6); opacity: 0; border-width: .5px; } }
-
-.cx[data-mode="link"] .cx-blob, .cx[data-mode="view"] .cx-blob, .cx[data-mode="text"] .cx-blob { opacity: 0; transform: scale(.3); }
-.cx[data-mode="link"] .cx-core, .cx[data-mode="view"] .cx-core, .cx[data-mode="text"] .cx-core { opacity: 0; }
-.cx[data-mode="link"] .cx-box { opacity: 1; }
-.cx[data-mode="mini"] .cx-blob { opacity: 0; transform: scale(.3); }
-.cx[data-mode="mini"] .cx-core { background: #146ef5; box-shadow: 0 0 0 3px rgba(20, 110, 245, .2); }
-.cx[data-mode="view"] .cx-badge svg { transform: scale(1) rotate(0deg); animation: cx-rot 9s linear infinite; }
-.cx[data-mode="view"] .cx-arrow { transform: scale(1); }
-.cx[data-mode="text"] .cx-beam { opacity: 1; animation: pl-blink 1s steps(1) infinite; }
-@keyframes cx-rot { from { rotate: 0deg; } to { rotate: 360deg; } }
-/* Поверх свого курсора системний ховаємо */
-.fx-cursor body, .fx-cursor a, .fx-cursor button, .fx-cursor summary, .fx-cursor label, .fx-cursor .win, .fx-cursor input, .fx-cursor textarea, .fx-cursor select { cursor: none; }
-
-/* Футер: величезне слово хвилею */
+/* Велике слово у футері */
 .fx .word { overflow: visible; overflow-x: clip; display: flex; }
-.fx .word .fx-l { display: inline-block; transform: translateY(100%); opacity: 0; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity 1.1s, color .3s, -webkit-text-stroke-color .3s; transition-delay: calc(var(--i) * 45ms); }
-.fx .word.fx-in .fx-l { transform: none; opacity: 1; }
-.fx .word .fx-l.fx-jump { animation: fx-jump .7s cubic-bezier(.34, 1.56, .64, 1); color: #8b5cf6; }
-.fx .word .fx-l.dot-dev.fx-jump { color: transparent; }
-@keyframes fx-jump { 0% { transform: none; } 35% { transform: translateY(-22%) scale(1.06, .94); } 70% { transform: translateY(4%) scale(.97, 1.03); } 100% { transform: none; } }
+.fx .word .fx-l { display: inline-block; transform: translateY(100%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 35ms); }
+.fx .word.fx-in .fx-l { transform: none; }
 
-/* FAQ: плавне відкриття і обертання плюса */
-.fx .faq-item[open] .faq-a { animation: fx-faq .5s cubic-bezier(.16, 1, .3, 1); }
-@keyframes fx-faq { from { opacity: 0; transform: translateY(-8px); } }
-
-/* Кругова зміна теми (View Transitions) */
+/* Кругова зміна теми */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-
-@media (hover: none), (pointer: coarse) {
-  .cx { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fx-aurora { animation: none; }
-}
-.fx .hero .h1:not(.fx-ready) { opacity: 0; }
-
-/* ===== Прелоадер ===== */
-.pl { display: none; }
-.fx-pl .pl, .pl.pl-out { display: block; position: fixed; inset: 0; z-index: 10000; }
-.pl.pl-out { pointer-events: none; }
-.fx-pl body { overflow: hidden; }
-.pl-c1 { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; color: #fff; background: radial-gradient(700px circle at 50% 42%, rgba(139, 92, 246, .18), transparent 60%), radial-gradient(500px circle at 80% 100%, rgba(236, 72, 153, .12), transparent 60%), #0b0c16; }
-/* Зірочка малює себе промінь за променем, потім обертається */
-.pl-star { width: clamp(84px, 12vw, 128px); height: auto; overflow: visible; filter: drop-shadow(0 0 30px rgba(139, 92, 246, .45)); animation: pl-spin 6s linear .9s infinite; }
-.pl-star path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pl-draw .7s cubic-bezier(.65, 0, .35, 1) forwards; }
-.pl-star path:nth-child(2) { animation-delay: .18s; }
-.pl-star path:nth-child(3) { animation-delay: .36s; }
-@keyframes pl-draw { to { stroke-dashoffset: 0; } }
-@keyframes pl-spin { to { transform: rotate(360deg); } }
-.pl-logo { display: flex; overflow: hidden; font: 700 clamp(28px, 4.6vw, 56px)/1 Unbounded, Inter, sans-serif; letter-spacing: -0.04em; padding: .08em 0; }
-.pl-logo span { display: inline-block; transform: translateY(110%); animation: pl-in .9s cubic-bezier(.16, 1, .3, 1) forwards; animation-delay: calc(.45s + var(--i, 0) * 40ms); }
-.pl-logo span:nth-child(1) { --i: 0; } .pl-logo span:nth-child(2) { --i: 1; } .pl-logo span:nth-child(3) { --i: 2; } .pl-logo span:nth-child(4) { --i: 3; } .pl-logo span:nth-child(5) { --i: 4; } .pl-logo span:nth-child(6) { --i: 5; } .pl-logo span:nth-child(7) { --i: 6; } .pl-logo span:nth-child(8) { --i: 7; } .pl-logo span:nth-child(9) { --i: 8; } .pl-logo span:nth-child(10) { --i: 9; } .pl-logo span:nth-child(11) { --i: 10; } 
-.pl-logo .pl-dev { background: linear-gradient(90deg, #3b82f6, #8b5cf6 60%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@keyframes pl-in { to { transform: none; } }
-@keyframes pl-blink { 50% { opacity: .35; } }
-.pl-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .08); }
-.pl-line span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #146ef5, #8b5cf6, #ec4899); }
-/* Вихід: у темному екрані відкривається «вікно» у формі зірочки й розростається */
-.pl.pl-out .pl-logo, .pl.pl-out .pl-line { transition: opacity .35s, transform .5s cubic-bezier(.7, 0, .84, 0); opacity: 0; transform: translateY(-20px); }
-.pl.pl-out .pl-star { animation: pl-zoom .9s cubic-bezier(.7, 0, .2, 1) forwards; }
-@keyframes pl-zoom { to { transform: rotate(240deg) scale(14); opacity: 0; } }
-.pl.pl-out .pl-c1 { -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g stroke='black' stroke-width='6.5' stroke-linecap='round'><path d='M20 5v30'/><path d='M7 12.5l26 15'/><path d='M7 27.5l26-15'/></g></svg>") center / 0 0 no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g stroke='black' stroke-width='6.5' stroke-linecap='round'><path d='M20 5v30'/><path d='M7 12.5l26 15'/><path d='M7 27.5l26-15'/></g></svg>") center / 0 0 no-repeat exclude, linear-gradient(#000 0 0); animation: pl-hole 1.15s cubic-bezier(.7, 0, .2, 1) .2s forwards; }
-@keyframes pl-hole {
-  0% { -webkit-mask-size: 0 0, 100% 100%; mask-size: 0 0, 100% 100%; }
-  75% { opacity: 1; }
-  100% { -webkit-mask-size: 520vmax 520vmax, 100% 100%; mask-size: 520vmax 520vmax, 100% 100%; opacity: 0; }
-}
-/* Поки йде прелоадер, інтро hero стоїть на паузі */
-.fx-pl .fx-ch, .fx-pl .hero .lead, .fx-pl .hero-btns { animation-play-state: paused; }
-
+/* Власний скролбар з розділами */
+html.fx-sb { scrollbar-width: none; }
+html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.sb { position: fixed; top: 84px; right: 4px; bottom: 16px; width: 18px; z-index: 9995; display: flex; justify-content: center; }
+.sb-track { position: relative; width: 3px; height: 100%; background: var(--line); transition: width .25s var(--ease); }
+.sb:hover .sb-track, .sb.drag .sb-track { width: 7px; }
+.sb-thumb { position: absolute; left: 0; right: 0; top: 0; background: #ffd400; will-change: transform, height; }
+.sb-thumb::before { content: ""; position: absolute; inset: -4px -6px; }
+.sb-label { position: absolute; right: calc(100% + 12px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 5px 8px; font: 700 11px "JetBrains Mono", monospace; text-transform: uppercase; color: #0a0a0a; background: #ffd400; opacity: 0; transform: translateX(8px); transition: opacity .2s, transform .3s var(--ease); pointer-events: none; }
+.sb.moving .sb-label, .sb.drag .sb-label { opacity: 1; transform: none; }
+.sb:hover .sb-label { opacity: 0; }
+.sb.drag .sb-label { opacity: 1; }
+.sb-mark { position: absolute; left: 50%; z-index: 2; width: 9px; height: 9px; margin: -4px 0 0 -4px; padding: 0; border: 0; background: var(--muted); transition: transform .2s, background-color .2s; }
+.sb-mark::before { content: ""; position: absolute; inset: -6px; }
+.sb-mark.on { background: var(--strong); }
+.sb-mark:hover { transform: scale(1.4); }
+.sb-mark span { position: absolute; right: calc(100% + 14px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 4px 8px; font: 500 11px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--strong); background: var(--card); border: 1px solid var(--line); opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .25s var(--ease); pointer-events: none; }
+.sb:hover .sb-mark span { opacity: 1; transform: none; }
+.sb:hover .sb-mark:hover span { color: #0a0a0a; background: #ffd400; border-color: #ffd400; }

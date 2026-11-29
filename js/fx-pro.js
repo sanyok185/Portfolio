@@ -31,8 +31,6 @@
     }
   }
 
-  /* ---------- Зерно плівки ---------- */
-
   /* ---------- Шторка при зміні мови ---------- */
   const wipe = document.createElement('div');
   wipe.className = 'fx-wipe';
@@ -65,40 +63,6 @@
     if (e.persisted) wipe.classList.remove('is-enter', 'is-cover', 'is-leave');
   });
 
-  /* ---------- Текст, що «дешифрується» ---------- */
-  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/ЖЩЮЯҐЇЄ';
-  const scramble = (el, dur = 650) => {
-    if (el.dataset.fxBusy) return;
-    const final = el.dataset.fxText || (el.dataset.fxText = el.textContent);
-    el.dataset.fxBusy = '1';
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const n = Math.floor(p * final.length);
-      let out = final.slice(0, n);
-      for (let i = n; i < final.length; i++) {
-        out += /\s/.test(final[i]) ? final[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      el.textContent = out;
-      if (p < 1) requestAnimationFrame(step);
-      else {
-        el.textContent = final;
-        delete el.dataset.fxBusy;
-      }
-    };
-    requestAnimationFrame(step);
-  };
-  const tagIO = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        setTimeout(() => scramble(e.target, 900), 150);
-        tagIO.unobserve(e.target);
-      }),
-    { threshold: 1 }
-  );
-  document.querySelectorAll('.tag').forEach((t) => tagIO.observe(t));
-
   /* ---------- Дві схрещені стрічки замість одного біжучого рядка ---------- */
   const marquee = document.querySelector('.marquee');
   let ribbon2Anim = null;
@@ -112,40 +76,6 @@
     marquee.classList.add('fx-ribbon-1');
     ribbon2Anim = clone.querySelector('.marquee-track')?.getAnimations?.()[0] || null;
   }
-
-  /* ---------- Магнітні літери заголовка hero ---------- */
-  const heroChars = [...document.querySelectorAll('.hero .h1 > .fx-w .fx-ch')];
-  let heroMouse = null;
-  const hero = document.querySelector('.hero');
-  let heroReady = false;
-  setTimeout(() => (heroReady = true), 2600);
-  if (fine && hero && heroChars.length) {
-    hero.addEventListener('pointermove', (e) => (heroMouse = { x: e.clientX, y: e.clientY }));
-    hero.addEventListener('pointerleave', () => (heroMouse = null));
-  }
-  const heroLetters = () => {
-    if (!heroReady || !heroChars.length) return;
-    heroChars.forEach((c) => {
-      let lift = 0;
-      let sc = 1;
-      if (heroMouse) {
-        const r = c.getBoundingClientRect();
-        const dx = r.left + r.width / 2 - heroMouse.x;
-        const dy = r.top + r.height / 2 - heroMouse.y;
-        const d = Math.hypot(dx, dy);
-        const f = Math.max(0, 1 - d / 220);
-        lift = -f * f * 22;
-        sc = 1 + f * f * 0.12;
-      }
-      const cur = c._fx || { l: 0, s: 1 };
-      cur.l = lerp(cur.l, lift, 0.18);
-      cur.s = lerp(cur.s, sc, 0.18);
-      c._fx = cur;
-      c.style.translate = `0 ${cur.l.toFixed(2)}px`;
-      c.style.scale = cur.s.toFixed(3);
-      c.style.color = cur.l < -4 ? 'var(--accent)' : '';
-    });
-  };
 
   /* ---------- Роботи: горизонтальна галерея, що крутиться скролом ---------- */
   const works = document.getElementById('works');
@@ -267,18 +197,6 @@
     aboutWords.forEach((w, i) => w.classList.toggle('on', i < lit));
   };
 
-  /* ---------- Блок контактів розкривається на скролі ---------- */
-  const finalBox = document.querySelector('.final-box');
-  const finalFrame = () => {
-    if (!finalBox) return;
-    const r = finalBox.getBoundingClientRect();
-    const p = clamp((vh() - r.top) / (vh() * 0.75), 0, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    finalBox.style.setProperty('--ci', `${((1 - e) * 10).toFixed(2)}%`);
-    finalBox.style.setProperty('--cy', `${((1 - e) * 6).toFixed(2)}%`);
-    finalBox.style.setProperty('--cr', `${(32 + (1 - e) * 120).toFixed(1)}px`);
-  };
-
   /* ---------- Ціни: числа набігають ---------- */
   const fmt = (n, spaced) => (spaced && n >= 1000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n));
   const countIO = new IntersectionObserver(
@@ -339,18 +257,6 @@
       ribbon2Anim.playbackRate = vel < -0.5 ? -rate : rate;
     }
   };
-
-  /* ---------- Картки робіт: адреса «дешифрується» при наведенні ---------- */
-  document.querySelectorAll('.win').forEach((card) => {
-    const url = card.querySelector('.win-url');
-    if (!url) return;
-    const txt = [...url.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
-    if (!txt) return;
-    const span = document.createElement('span');
-    span.className = 'win-url-t';
-    span.textContent = txt.textContent.trim();
-    txt.replaceWith(span);
-  });
 
   /* ---------- Розділи сторінки: для активного пункту меню і скролбара ---------- */
   const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
@@ -491,7 +397,6 @@
   const loop = () => {
     hsFrame();
     aboutFrame();
-    finalFrame();
     tlFrame();
     ribbonFrame();
     spyFrame();
