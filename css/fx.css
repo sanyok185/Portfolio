@@ -9,8 +9,6 @@ html.lenis, html.lenis body { height: auto; }
 /* Перший екран довантажується блоками зверху вниз */
 .fx .hero-copy > * { clip-path: inset(0 0 100% 0); animation: fx-load .45s steps(6) forwards; animation-delay: .15s; }
 .fx .hero-copy > :nth-child(2) { animation-delay: .45s; }
-.fx .hero-copy > :nth-child(3) { animation-delay: .7s; }
-.fx .hero-copy > :nth-child(4) { animation-delay: .9s; }
 @keyframes fx-blink-in { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: .3; } 100% { opacity: 1; } }
 @keyframes fx-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
