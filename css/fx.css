@@ -79,3 +79,6 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .sb-mark span { position: absolute; right: calc(100% + 14px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 4px 8px; font: 500 11px "JetBrains Mono", monospace; text-transform: uppercase; color: var(--strong); background: var(--card); border: 1px solid var(--line); opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .25s var(--ease); pointer-events: none; }
 .sb:hover .sb-mark span { opacity: 1; transform: none; }
 .sb:hover .sb-mark:hover span { color: #0a0a0a; background: #ffd400; border-color: #ffd400; }
+
+/* Без нумерації: лишаємо тільки смугу прогресу галереї */
+#works.fx-hs .hs-idx, #works.fx-hs .hs-num, #works.fx-hs .hs-total { display: none; }
