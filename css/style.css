@@ -312,7 +312,8 @@ html.lead-open { overflow: hidden; }
 /* ===== Footer ===== */
 .foot { padding: 0 0 40px; }
 .word { margin: 24px 0 28px; padding-bottom: .04em; font: 900 min(150px, calc((100vw - 48px) / 7.4))/.85 var(--f-d); letter-spacing: -0.05em; text-transform: uppercase; color: var(--word); white-space: nowrap; overflow: hidden; }
-.word .dot-dev { color: var(--y); box-shadow: none; }
+.pf .word .dot-dev { color: var(--y); box-shadow: none; }
+.pf.light .word .dot-dev { color: var(--ink); }
 .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--line); font: 500 12px var(--f-m); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .foot-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .foot-links a { transition: color .2s; }
