@@ -27,6 +27,11 @@
             document.documentElement.classList.add("fx-pt");
             setTimeout(function () { document.documentElement.classList.remove("fx-pt"); }, 4000);
           }
+          // Прелоадер: раз за сесію; страховка, якщо скрипт не спрацює
+          if (!sessionStorage.getItem("pl")) {
+            document.documentElement.classList.add("fx-pl");
+            setTimeout(function () { document.documentElement.classList.remove("fx-pl"); }, 6000);
+          }
         } catch (e) {}
       }
     </script>
@@ -40,10 +45,17 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=202611291343" />
-    <link rel="stylesheet" href="css/fx.css?v=202611291343" />
+    <link rel="stylesheet" href="css/style.css?v=202612030915" />
+    <link rel="stylesheet" href="css/fx.css?v=202612030915" />
   </head>
   <body>
+    <div class="pl" aria-hidden="true">
+      <div class="pl-in">
+        <div class="pl-logo"><span class="pl-mark"></span><span>PANCHUK<b>.DEV</b></span></div>
+        <div class="pl-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pl-label">Завантаження</div>
+      </div>
+    </div>
     <div class="pf light" id="pf">
       <!-- Тема ставиться до першого рендеру, щоб не було спалаху -->
       <script>
@@ -882,9 +894,9 @@
         </svg>
       </a>
     </div>
-    <script src="js/main.js?v=202611291343" defer></script>
-    <script src="js/fx.js?v=202611291343" defer></script>
-    <script src="js/vendor/lenis.min.js?v=202611291343" defer></script>
-    <script src="js/fx-pro.js?v=202611291343" defer></script>
+    <script src="js/main.js?v=202612030915" defer></script>
+    <script src="js/fx.js?v=202612030915" defer></script>
+    <script src="js/vendor/lenis.min.js?v=202612030915" defer></script>
+    <script src="js/fx-pro.js?v=202612030915" defer></script>
   </body>
 </html>

@@ -4,6 +4,31 @@
   const html = document.documentElement;
   html.classList.add('fx');
 
+  // Прелоадер: блоки смуги заповнюються по одному, далі екран піднімається
+  const pl = document.querySelector('.pl');
+  if (pl && html.classList.contains('fx-pl')) {
+    const segs = [...pl.querySelectorAll('.pl-bar i')];
+    let k = 0;
+    let loaded = document.readyState === 'complete';
+    window.addEventListener('load', () => (loaded = true));
+    const tick = () => {
+      // поки сторінка вантажиться, зупиняємось на передостанньому блоці
+      if (k < segs.length - 1 || loaded) segs[k++]?.classList.add('on');
+      if (k < segs.length) return setTimeout(tick, 90);
+      setTimeout(() => {
+        pl.classList.add('pl-out');
+        html.classList.remove('fx-pl');
+        setTimeout(() => pl.remove(), 600);
+      }, 180);
+      try {
+        sessionStorage.setItem('pl', '1');
+      } catch (e) {}
+    };
+    setTimeout(tick, 150);
+  } else {
+    pl?.remove();
+  }
+
   // Велике слово у футері: літери виїжджають знизу
   const word = document.querySelector('.word');
   if (word) {
