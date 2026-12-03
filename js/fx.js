@@ -87,7 +87,7 @@
   }
 
   // Поява блоків при скролі
-  const groups = ['.head', '.ps > .ps-row', '.wins > .win', '.prices > .price', '.extras-list > .extra', '.timeline > .tl', '.faq-list > .faq-item', '.ab2 > *', '.faq-side'];
+  const groups = ['.head', '.ps > .ps-row', '.wins > .win', '.prices > .price-slot', '.extras-list > .extra', '.timeline > .tl', '.faq-list > .faq-item', '.ab2 > *', '.faq-side'];
   groups.forEach((sel) => {
     document.querySelectorAll(sel).forEach((el, k) => {
       el.classList.add('rv');
