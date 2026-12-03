@@ -230,15 +230,15 @@ html { scroll-behavior: smooth; }
 .price-slot:has(.hot) .pin { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3CradialGradient id='d' cx='36%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%238a8a8a'/%3E%3Cstop offset='.3' stop-color='%232a2a2a'/%3E%3Cstop offset='.75' stop-color='%230a0a0a'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/radialGradient%3E%3CradialGradient id='s'%3E%3Cstop offset='.35' stop-color='%23000' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='26' cy='28' rx='15' ry='13' fill='url(%23s)'/%3E%3Ccircle cx='19' cy='19' r='13.5' fill='%23000'/%3E%3Ccircle cx='19' cy='18' r='11' fill='url(%23d)'/%3E%3Cellipse cx='14.5' cy='12.5' rx='4.2' ry='2.6' fill='%23fff' opacity='.75' transform='rotate(-30 14.5 12.5)'/%3E%3C/svg%3E"); }
 /* папір: зубчастий низ маскою, щоб тінь ішла по зубцях */
 .price { --text: #262522; --strong: #141414; --muted: #5f5c54; --line: rgba(20, 20, 20, .3); --paper: #f6f4ec;
-  flex: 1; padding: 42px 28px 112px; border: 0; border-radius: 0; color: var(--text); font-family: var(--f-m);
+  position: relative; flex: 1; padding: 34px 26px 138px; border: 0; border-radius: 0; color: var(--text); font-family: var(--f-m);
   background:
     repeating-linear-gradient(90deg, #1c1c1c 0 2px, transparent 2px 4px, #1c1c1c 4px 5px, transparent 5px 8px, #1c1c1c 8px 11px, transparent 11px 13px, #1c1c1c 13px 14px, transparent 14px 17px) center bottom 34px / calc(100% - 56px) 40px no-repeat,
     linear-gradient(180deg, transparent 46%, rgba(0, 0, 0, .07) 49.4%, rgba(255, 255, 255, .55) 50.1%, transparent 53%),
     linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 7%, transparent 93%, rgba(0, 0, 0, .07)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     var(--paper);
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x; }
+  -webkit-mask: linear-gradient(#000 0 0) 0 5px / 100% calc(100% - 14px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) top / 10px 5px repeat-x, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x;
+  mask: linear-gradient(#000 0 0) 0 5px / 100% calc(100% - 14px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) top / 10px 5px repeat-x, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x; }
 .price.hot { --paper: #ffd400; --muted: #4a4000; border: 0; }
 .price.hot .price-list, .price.hot .price-inc { border-top-color: #141414; }
 .price-name { font: 700 19px/1.25 var(--f-m); text-transform: uppercase; letter-spacing: .02em; color: var(--strong); }
@@ -256,6 +256,21 @@ html { scroll-behavior: smooth; }
 .price .btn-ghost { color: #141414; border-color: #141414; }
 .price .btn-ghost:hover { background: #141414; color: var(--y); }
 .price-pop { top: 14px; right: 14px; transform: none; }
+/* шапка й підвал чека */
+.price::before { content: "PANCHUK.DEV\A РОЗРАХУНОК ВАРТОСТІ"; display: block; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 2px dashed #141414; white-space: pre; text-align: center; font: 500 11px/1.7 var(--f-m); letter-spacing: .14em; color: var(--muted); }
+.price:lang(en)::before { content: "PANCHUK.DEV\A PRICE ESTIMATE"; }
+.price::after { content: "ДЯКУЮ ЗА ДОВІРУ!"; position: absolute; left: 0; right: 0; bottom: 86px; text-align: center; font: 700 11px var(--f-m); letter-spacing: .16em; color: var(--strong); }
+.price:lang(en)::after { content: "THANK YOU!"; }
+/* рядки як позиції в чеку: назва, крапки, галочка */
+.price-list li { display: flex; align-items: baseline; gap: 0; }
+.price-list li::before { content: ""; order: 2; flex: 1 1 0; min-width: 0; align-self: flex-end; margin: 0 6px .4em; border-bottom: 2px dotted rgba(20, 20, 20, .45); font-size: 0; }
+.price-list li::after { content: "✓"; order: 3; flex: none; font-weight: 700; color: var(--strong); }
+/* «Найшвидший старт» — штамп від руки */
+/* «Найшвидший старт» — штамп від руки біля ціни */
+.price.hot .price-pop { display: none; }
+.price.hot .price-sum { position: relative; }
+.price.hot .price-sum::after { content: "НАЙШВИДШИЙ\A СТАРТ"; position: absolute; right: 0; top: 50%; translate: 0 -50%; white-space: pre; text-align: center; padding: 6px 9px 5px; border: 2.5px solid #141414; border-radius: 3px; color: #141414; font: 700 11px/1.25 var(--f-m); letter-spacing: .1em; rotate: -9deg; opacity: .82; }
+.price.hot:lang(en) .price-sum::after { content: "FASTEST\A START"; }
 @media (prefers-reduced-motion: reduce) { .price-slot { transition: none; } }
 .price-note { margin: 28px 0 0; color: var(--muted); text-align: center; }
 .price-note a { color: var(--strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 4px; }
