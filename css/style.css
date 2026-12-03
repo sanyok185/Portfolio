@@ -83,30 +83,46 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .tag { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 12px var(--f-m); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .tag-n { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; font-weight: 700; color: var(--ink); background: var(--y); }
 
-/* ===== Hero: заголовок зліва, приклад заявок у Telegram справа, факти внизу ===== */
-.hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 0; border-bottom: 1px solid var(--line); }
-.hero-in { display: block; }
-.hero-copy { min-width: 0; }
-.h1 { margin: 0 0 clamp(32px, 4vw, 56px); max-width: 15ch; font: 900 clamp(44px, 8.4vw, 136px)/.95 var(--f-d); letter-spacing: -0.045em; text-transform: uppercase; color: var(--strong); }
+/* ===== Hero: заголовок зліва, чек справа ===== */
+.hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--line); overflow-x: clip; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 390px); gap: clamp(40px, 5vw, 88px); align-items: start; }
+.hero-copy { min-width: 0; padding-top: clamp(8px, 2vw, 32px); }
+.h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(44px, 6.3vw, 108px)/.95 var(--f-d); letter-spacing: -0.045em; text-transform: uppercase; color: var(--strong); }
 .h1 .acc { color: var(--ink); background: linear-gradient(var(--y), var(--y)) 0 60% / 100% 84% no-repeat; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lead { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 20px); color: var(--text); }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-/* Під заголовком: текст зліва, кнопки справа */
-.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 48px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line); }
-.hero-row .hero-btns { flex: none; }
-/* Факти внизу першого екрана */
-.hero-facts { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.hero-facts li { display: flex; align-items: baseline; gap: 14px; padding: 22px 24px 26px 0; }
-.hero-facts li + li { padding-left: 24px; border-left: 1px solid var(--line); }
-.hero-facts b { font: 900 clamp(34px, 3.4vw, 48px)/1 var(--f-d); letter-spacing: -0.04em; color: var(--strong); }
-.hero-facts span { font: 500 12px/1.4 var(--f-m); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+/* Під заголовком: текст, під ним кнопки */
+.hero-row { display: grid; gap: 28px; justify-items: start; padding-top: 28px; border-top: 1px solid var(--line); }
+
+/* Чек: папір виходить із щілини принтера */
+.rcpt { position: relative; padding-top: 10px; }
+.rcpt-slot { position: absolute; top: 0; left: -14px; right: -14px; height: 14px; background: var(--ink); border: 2px solid var(--line); }
+.pf.light .rcpt-slot { border-color: var(--ink); }
+.rcpt-paper { position: relative; margin: 0 4px; padding: 30px 26px 46px; background: #fbfaf4; color: #0a0a0a; font: 500 14px/1.9 var(--f-m); text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 95% 100%, 90% calc(100% - 10px), 85% 100%, 80% calc(100% - 10px), 75% 100%, 70% calc(100% - 10px), 65% 100%, 60% calc(100% - 10px), 55% 100%, 50% calc(100% - 10px), 45% 100%, 40% calc(100% - 10px), 35% 100%, 30% calc(100% - 10px), 25% 100%, 20% calc(100% - 10px), 15% 100%, 10% calc(100% - 10px), 5% 100%, 0 calc(100% - 10px)); }
+.pf.light .rcpt { filter: drop-shadow(8px 8px 0 var(--y)); }
+.rcpt-head { display: grid; justify-items: center; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 2px dashed #0a0a0a; text-align: center; }
+.rcpt-head b { font-size: 17px; letter-spacing: .04em; }
+.rcpt-head span { color: #66635a; font-size: 12px; }
+.rcpt-lines { list-style: none; margin: 0; padding: 0; }
+.rcpt-l { display: flex; justify-content: space-between; gap: 12px; }
+.rcpt-l span:last-child { flex: none; }
+.rcpt-l.rcpt-dl { height: 0; margin: 12px 0; border-top: 2px dashed #0a0a0a; }
+.rcpt-tot { padding-top: 2px; font-weight: 700; font-size: 21px; letter-spacing: -.01em; }
+.rcpt-hi { justify-content: center; margin: 12px -8px 0; padding: 5px 8px; font-weight: 700; background: var(--y); }
+.rcpt-bar { height: 44px; margin-top: 18px; background: repeating-linear-gradient(90deg, #0a0a0a 0 2px, transparent 2px 5px, #0a0a0a 5px 9px, transparent 9px 11px, #0a0a0a 11px 12px, transparent 12px 15px); }
+.rcpt-hint { display: none; margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .1em; color: #66635a; }
+/* Друк: рядки з'являються по одному, курсор стоїть після останнього */
+.rcpt.is-printing .rcpt-l:not(.on) { display: none; }
+.rcpt.is-printing .rcpt-hint { display: block; }
+.rcpt.is-printing .rcpt-paper { padding-bottom: 30px; }
+.rcpt.is-printing .rcpt-lines::after { content: ""; display: block; width: 10px; height: 18px; margin-top: 4px; background: #0a0a0a; animation: rcpt-blink 1s steps(1) infinite; }
+@keyframes rcpt-blink { 50% { opacity: 0; } }
+
 @media screen and (max-width: 991px) {
   .hero-in { grid-template-columns: minmax(0, 1fr); }
-}
-@media screen and (max-width: 640px) {
-  .hero-facts { grid-template-columns: minmax(0, 1fr); }
-  .hero-facts li, .hero-facts li + li { padding: 16px 0; border-left: 0; }
-  .hero-facts li + li { border-top: 1px solid var(--line); }
+  .hero-copy { padding-top: 0; }
+  .rcpt { width: min(100%, 380px); margin: 8px auto 0; }
 }
 
 /* ===== Sections ===== */
@@ -453,7 +469,7 @@ html { scrollbar-color: #ffd400 #0a0a0a; }
   .row2 { grid-template-columns: minmax(0, 1fr); }
   .h1 { font-size: clamp(30px, 10.6vw, 72px); }
   .hero-btns .btn { flex: 1 1 100%; }
-  .hero-row .hero-btns { flex: 1 1 100%; }
+  .hero-row .hero-btns { justify-self: stretch; }
   .extras { padding: 20px 16px; }
   .extras-list { grid-template-columns: minmax(0, 1fr); }
   .extra { flex-wrap: wrap; align-items: flex-start; }
