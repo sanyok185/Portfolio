@@ -114,11 +114,9 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .rcpt-tot { padding-top: 2px; font-weight: 700; font-size: 21px; letter-spacing: -.01em; }
 .rcpt-hi { justify-content: center; margin: 12px -8px 0; padding: 5px 8px; font-weight: 700; background: var(--y); }
 .rcpt-bar { height: 44px; margin-top: 18px; background: repeating-linear-gradient(90deg, #0a0a0a 0 2px, transparent 2px 5px, #0a0a0a 5px 9px, transparent 9px 11px, #0a0a0a 11px 12px, transparent 12px 15px); }
-.rcpt-hint { display: none; margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .1em; color: #66635a; }
 /* Друк: рядки з'являються по одному, курсор стоїть після останнього */
 .rcpt.is-printing .rcpt-l:not(.on) { display: none; }
-.rcpt.is-printing .rcpt-hint { display: block; }
-.rcpt.is-printing .rcpt-paper { padding-bottom: 30px; }
+.rcpt.is-printing .rcpt.is-printing .rcpt-paper { padding-bottom: 30px; }
 .rcpt.is-printing .rcpt-lines::after { content: ""; display: block; width: 10px; height: 18px; margin-top: 4px; background: #0a0a0a; animation: rcpt-blink 1s steps(1) infinite; }
 @keyframes rcpt-blink { 50% { opacity: 0; } }
 

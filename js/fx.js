@@ -47,14 +47,11 @@
     word.replaceChildren(out);
   }
 
-  // Чек у першому екрані: перші рядки друкуються одразу, решта — поки людина гортає
+  // Чек у першому екрані: друкується сам, рядок за рядком, щойно з'являється на екрані
   const rcpt = document.querySelector('.rcpt');
   if (rcpt) {
     const lines = [...rcpt.querySelectorAll('.rcpt-l')];
-    const AUTO = 4; // скільки рядків друкується без скролу
     let shown = 0;
-    let want = 0;
-    let timer = null;
     // резервуємо повну висоту чека, щоб сторінка не стрибала, коли він подовжується
     const reserve = () => {
       rcpt.classList.remove('is-printing');
@@ -64,41 +61,29 @@
     };
     reserve();
     window.addEventListener('resize', reserve);
-    // друкуємо по одному рядку з невеликою паузою, як справжній принтер
-    const pump = () => {
-      if (timer || shown >= want) return;
-      timer = setTimeout(() => {
-        timer = null;
-        lines[shown++].classList.add('on');
-        if (shown >= lines.length) rcpt.classList.remove('is-printing');
-        pump();
-      }, 110);
+    const print = () => {
+      lines[shown++].classList.add('on');
+      if (shown < lines.length) setTimeout(print, 120);
+      else rcpt.classList.remove('is-printing');
     };
-    const update = () => {
-      const top = rcpt.getBoundingClientRect().top + window.scrollY;
-      const start = Math.max(0, top - innerHeight * 0.75);
-      const range = Math.max(innerHeight * 0.45, 240);
-      const p = Math.min(1, Math.max(0, (window.scrollY - start) / range));
-      const visible = rcpt.getBoundingClientRect().top < innerHeight * 0.9;
-      const n = Math.ceil(AUTO + p * (lines.length - AUTO));
-      want = Math.max(want, visible ? n : 0);
-      if (p >= 1) want = lines.length;
-      pump();
+    const start = () => {
+      const io2 = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io2.disconnect();
+        print();
+      }, { threshold: 0.2 });
+      io2.observe(rcpt);
     };
     // чекаємо, поки зникне прелоадер
-    const begin = () => {
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-    };
     if (html.classList.contains('fx-pl')) {
       const mo = new MutationObserver(() => {
         if (!html.classList.contains('fx-pl')) {
           mo.disconnect();
-          setTimeout(begin, 450);
+          setTimeout(start, 450);
         }
       });
       mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-    } else setTimeout(begin, 500);
+    } else setTimeout(start, 500);
   }
 
   // Поява блоків при скролі
