@@ -217,6 +217,32 @@ html { scroll-behavior: smooth; }
 .extra-sum { font: 700 14px var(--f-m); white-space: nowrap; color: var(--strong); }
 .extra-go { flex: none; display: inline-flex; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
 .extra:hover .extra-go { transform: translateX(4px); color: var(--strong); }
+/* Ціни як чеки, пришпилені кнопкою */
+.prices { gap: 28px; padding-top: 14px; }
+.price { --text: #2a2925; --strong: #0a0a0a; --muted: #66635a; --line: rgba(10, 10, 10, .28); --bg-paper: #fbfaf4;
+  padding: 40px 30px 44px; border: 0; border-radius: 0; background: var(--bg-paper); color: var(--text); rotate: -1.2deg; transition: rotate .35s var(--ease), translate .35s var(--ease); }
+.price:nth-child(2) { rotate: .9deg; }
+.price:nth-child(3) { rotate: -.6deg; }
+.price:hover { rotate: 0deg; translate: 0 -4px; }
+/* зубчастий низ: трикутники кольору фону секції */
+.price::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: conic-gradient(from 135deg at 50% 0, var(--bg) 90deg, transparent 0) 0 100% / 20px 10px repeat-x; pointer-events: none; }
+/* кнопка-цвях */
+.price::before { content: ""; position: absolute; top: -9px; left: 50%; z-index: 2; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff 0 2px, transparent 3px), radial-gradient(circle, #ffd400 0 8px, #0a0a0a 9px); box-shadow: 2px 3px 0 rgba(0, 0, 0, .35); }
+.price.hot::before { background: radial-gradient(circle at 35% 32%, #fff 0 2px, transparent 3px), radial-gradient(circle, #0a0a0a 0 9px, #000 10px); }
+.pf.light .price { box-shadow: inset 0 0 0 1px rgba(10, 10, 10, .1); }
+.price-inc { border-top: 2px dashed #0a0a0a; }
+.price-list { border-top: 2px dashed #0a0a0a; font-family: var(--f-m); }
+.price-list li { font: 500 13px/1.5 var(--f-m); text-transform: uppercase; letter-spacing: .02em; }
+.price-list li::before { width: 7px; height: 7px; margin-top: .45em; background: #0a0a0a; }
+.price-term { border-color: rgba(10, 10, 10, .35); }
+.price-sum small { color: var(--muted); }
+.price .btn-ghost { color: #0a0a0a; border-color: #0a0a0a; }
+.price .btn-ghost:hover { background: var(--y); }
+.price.hot { --bg-paper: var(--y); background: var(--y); }
+.price.hot .price-inc, .price.hot .price-list { border-top-color: #0a0a0a; }
+.price-pop { top: 0; right: 18px; }
+@media (prefers-reduced-motion: reduce) { .price { transition: none; } }
 .price-note { margin: 28px 0 0; color: var(--muted); text-align: center; }
 .price-note a { color: var(--strong); font-weight: 600; text-decoration: underline; text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
