@@ -106,3 +106,6 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 @keyframes pl-up { to { clip-path: inset(0 0 100% 0); } }
 /* Поки йде прелоадер, перший екран чекає */
 .fx-pl .hero-copy > * { animation-play-state: paused; }
+
+/* Підпис розділу біля скролбара не показуємо, щоб не відволікав */
+.sb-label { display: none !important; }
