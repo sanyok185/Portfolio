@@ -63,69 +63,188 @@
     if (e.persisted) wipe.classList.remove('is-enter', 'is-cover', 'is-leave');
   });
 
-  /* ---------- Роботи: горизонтальна галерея, яку гортає сам відвідувач ---------- */
+  /* ---------- Роботи: галерея, яку гортає сам відвідувач ---------- */
   const works = document.getElementById('works');
   const wins = works?.querySelector('.wins');
   const cards = wins ? [...wins.querySelectorAll('.win')] : [];
   const hsQuery = window.matchMedia('(min-width: 992px)');
   if (works && wins && cards.length > 2) {
+    const pad2 = (n) => String(n).padStart(2, '0');
     const arr = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const names = cards.map((c) => c.querySelector('.win-name')?.textContent.trim() || '');
     const meta = document.createElement('div');
     meta.className = 'hs-meta';
-    meta.innerHTML = `<span class="hs-bar" aria-hidden="true"><i></i></span>
-      <span class="hs-hint" aria-hidden="true">${isEn ? 'Drag or use the arrows' : 'Тягніть або гортайте стрілками'}</span>
+    meta.innerHTML = `<div class="hs-count" aria-hidden="true"><b class="hs-cur">01</b><span>/ ${pad2(cards.length)}</span></div>
+      <div class="hs-rail" aria-hidden="true">${cards.map((_, i) => `<span class="hs-seg" data-i="${i}"><i></i><em>${pad2(i + 1)}</em></span>`).join('')}</div>
+      <div class="hs-name" aria-hidden="true"></div>
       <button class="hs-btn" type="button" data-dir="-1" aria-label="${isEn ? 'Previous projects' : 'Попередні проєкти'}">${arr('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>')}</button>
       <button class="hs-btn" type="button" data-dir="1" aria-label="${isEn ? 'Next projects' : 'Наступні проєкти'}">${arr('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>')}</button>`;
     wins.after(meta);
     wins.setAttribute('data-lenis-prevent-horizontal', '');
-    const bar = meta.querySelector('.hs-bar i');
+    const segs = [...meta.querySelectorAll('.hs-seg')];
+    const cur = meta.querySelector('.hs-cur');
+    const nameEl = meta.querySelector('.hs-name');
+    const rail = meta.querySelector('.hs-rail');
     const [prev, next] = meta.querySelectorAll('.hs-btn');
-    const update = () => {
-      const max = wins.scrollWidth - wins.clientWidth;
-      const p = max > 0 ? clamp(wins.scrollLeft / max, 0, 1) : 1;
-      const vis = max > 0 ? wins.clientWidth / wins.scrollWidth : 1;
-      bar.style.transform = `translateX(${(p * (1 - vis) * 100 / vis).toFixed(1)}%)`;
-      bar.style.width = `${(vis * 100).toFixed(1)}%`;
-      prev.disabled = wins.scrollLeft < 4;
-      next.disabled = wins.scrollLeft > max - 4;
-      meta.classList.toggle('is-done', wins.scrollLeft > 4);
+    const on = () => works.classList.contains('fx-hs');
+    const maxX = () => Math.max(0, wins.scrollWidth - wins.clientWidth);
+    const stops = () => {
+      const base = cards[0].offsetLeft, m = maxX();
+      const list = cards.map((c) => Math.min(c.offsetLeft - base, m));
+      return [...new Set(list)];
     };
+    const nearest = (x) => stops().reduce((best, s) => (Math.abs(s - x) < Math.abs(best - x) ? s : best), 0);
+
+    // Плавний довід до потрібної точки
+    let anim = 0;
+    const stopAnim = () => { cancelAnimationFrame(anim); anim = 0; };
+    const animateTo = (to, dur = 650) => {
+      stopAnim();
+      const from = wins.scrollLeft;
+      to = clamp(to, 0, maxX());
+      if (Math.abs(to - from) < 1) return;
+      const t0 = performance.now();
+      const ease = (t) => 1 - Math.pow(1 - t, 4);
+      const tick = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        wins.scrollLeft = from + (to - from) * ease(t);
+        anim = t < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    const go = (dir) => {
+      const x = wins.scrollLeft, st = stops();
+      const to = dir > 0 ? st.find((s) => s > x + 5) : [...st].reverse().find((s) => s < x - 5);
+      animateTo(to ?? (dir > 0 ? maxX() : 0));
+    };
+
+    let last = -1;
+    const update = () => {
+      const view = wins.getBoundingClientRect();
+      const right = Math.min(view.right, window.innerWidth);
+      let first = -1;
+      cards.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const seen = (Math.min(r.right, right) - Math.max(r.left, view.left)) / r.width;
+        const vis = seen > 0.55;
+        segs[i].classList.toggle('is-on', vis);
+        if (vis && first < 0) first = i;
+      });
+      if (first < 0) first = 0;
+      segs.forEach((s, i) => s.classList.toggle('is-first', i === first));
+      if (first !== last) {
+        last = first;
+        cur.textContent = pad2(first + 1);
+        nameEl.textContent = names[first];
+        meta.classList.remove('is-tick');
+        void meta.offsetWidth;
+        meta.classList.add('is-tick');
+      }
+      prev.disabled = wins.scrollLeft < 4;
+      next.disabled = wins.scrollLeft > maxX() - 4;
+    };
+    wins.addEventListener('scroll', update, { passive: true });
     meta.addEventListener('click', (e) => {
       const b = e.target.closest('.hs-btn');
-      if (!b) return;
-      const dir = Number(b.dataset.dir);
-      const x = wins.scrollLeft;
-      const base = cards[0].offsetLeft;
-      const stops = cards.map((c) => c.offsetLeft - base);
-      const to = dir > 0 ? stops.find((s) => s > x + 5) : [...stops].reverse().find((s) => s < x - 5);
-      wins.scrollTo({ left: to ?? (dir > 0 ? wins.scrollWidth : 0), behavior: 'smooth' });
+      if (b) go(Number(b.dataset.dir));
     });
-    wins.addEventListener('scroll', update, { passive: true });
 
-    // Перетягування мишкою
+    // Шкала: клік або протягування по сегментах
+    const railTo = (clientX, smooth) => {
+      const r = rail.getBoundingClientRect();
+      const i = clamp(Math.floor(((clientX - r.left) / r.width) * cards.length), 0, cards.length - 1);
+      const to = Math.min(cards[i].offsetLeft - cards[0].offsetLeft, maxX());
+      if (smooth) animateTo(to, 500); else { stopAnim(); wins.scrollLeft = to; }
+    };
+    let railDrag = false;
+    rail.addEventListener('pointerdown', (e) => { railDrag = true; rail.setPointerCapture(e.pointerId); railTo(e.clientX, true); });
+    rail.addEventListener('pointermove', (e) => { if (railDrag) railTo(e.clientX, true); });
+    rail.addEventListener('pointerup', () => (railDrag = false));
+    rail.addEventListener('pointercancel', () => (railDrag = false));
+
+    // Клавіатура
+    wins.addEventListener('keydown', (e) => {
+      if (!on()) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+
+    // Тачпад і Shift+коліщатко: після жесту доводимо до найближчої картки
+    let wheelT = 0;
+    wins.addEventListener('wheel', (e) => {
+      if (!on() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      stopAnim();
+      clearTimeout(wheelT);
+      wheelT = setTimeout(() => animateTo(nearest(wins.scrollLeft), 450), 160);
+    }, { passive: true });
+
+    // Перетягування мишкою з інерцією
     let drag = null;
     wins.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || !works.classList.contains('fx-hs')) return;
-      drag = { x: e.clientX, left: wins.scrollLeft, moved: false };
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !on()) return;
+      stopAnim();
+      drag = { x: e.clientX, left: wins.scrollLeft, moved: false, v: 0, lx: e.clientX, lt: performance.now() };
     });
     window.addEventListener('pointermove', (e) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; wins.classList.add('is-drag'); }
-      if (drag.moved) wins.scrollLeft = drag.left - dx;
+      if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; wins.classList.add('is-drag'); cursor?.classList.add('is-drag'); }
+      if (!drag.moved) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - drag.lt);
+      drag.v = 0.8 * ((e.clientX - drag.lx) / dt) + 0.2 * drag.v;
+      drag.lx = e.clientX; drag.lt = now;
+      wins.scrollLeft = drag.left - dx;
     });
     window.addEventListener('pointerup', () => {
       if (!drag) return;
-      const moved = drag.moved;
+      const d = drag;
       drag = null;
-      if (!moved) return;
-      // гасимо клік, який браузер шле після перетягування
+      cursor?.classList.remove('is-drag');
+      if (!d.moved) return;
       wins.classList.remove('is-drag');
+      // кидок: проєктуємо, куди доїхала б галерея, і доводимо до картки
+      const fresh = performance.now() - d.lt < 80;
+      const proj = wins.scrollLeft - (fresh ? d.v : 0) * 260;
+      animateTo(nearest(proj), 700);
       const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
       wins.addEventListener('click', stop, { capture: true, once: true });
       setTimeout(() => wins.removeEventListener('click', stop, { capture: true }), 50);
     });
     wins.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Жовтий курсор «тягни»
+    let cursor = null;
+    if (fine) {
+      cursor = document.createElement('div');
+      cursor.className = 'hs-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      cursor.innerHTML = `<span>←</span><b>${isEn ? 'Drag' : 'Тягни'}</b><span>→</span>`;
+      document.body.append(cursor);
+      let cx = 0, cy = 0, tx = 0, ty = 0, raf = 0;
+      const move = () => {
+        cx = lerp(cx, tx, 0.35); cy = lerp(cy, ty, 0.35);
+        cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+        raf = Math.abs(cx - tx) + Math.abs(cy - ty) > 0.3 ? requestAnimationFrame(move) : 0;
+      };
+      wins.addEventListener('pointerenter', (e) => {
+        if (!on()) return;
+        cx = tx = e.clientX; cy = ty = e.clientY;
+        cursor.classList.add('is-on');
+        move();
+      });
+      wins.addEventListener('pointerleave', () => { if (!drag) cursor.classList.remove('is-on'); });
+      window.addEventListener('pointermove', (e) => {
+        if (!cursor.classList.contains('is-on')) return;
+        tx = e.clientX; ty = e.clientY;
+        if (!raf) raf = requestAnimationFrame(move);
+      });
+      const check = () => {
+        if (drag || !cursor.classList.contains('is-on')) return;
+        if (!wins.contains(document.elementFromPoint(tx, ty))) cursor.classList.remove('is-on');
+      };
+      window.addEventListener('pointerup', check);
+      window.addEventListener('scroll', check, { passive: true });
+    }
 
     const apply = () => {
       works.classList.toggle('fx-hs', hsQuery.matches);

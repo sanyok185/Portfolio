@@ -37,14 +37,36 @@ html.fx-pt::after { content: ""; position: fixed; inset: 0; z-index: 10002; back
 #works.fx-hs .win { flex: none; width: clamp(380px, 40vw, 640px); }
 #works.fx-hs .wins > .win:nth-child(n) { display: flex; }
 #works.fx-hs .wins img { -webkit-user-drag: none; }
-#works.fx-hs .hs-meta { display: flex; align-items: center; gap: 12px; margin-top: 28px; font: 700 13px "JetBrains Mono", monospace; color: var(--strong); }
-.hs-bar { position: relative; width: 220px; height: 3px; background: var(--line); overflow: hidden; }
-.hs-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: #ffd400; transition: transform .15s linear; }
-.hs-hint { margin: 0 auto 0 16px; font: 500 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); transition: opacity .3s; }
-.hs-meta.is-done .hs-hint { opacity: 0; }
-.hs-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--strong); background: transparent; color: var(--strong); cursor: pointer; transition: background-color .15s steps(2), color .15s steps(2); }
+#works.fx-hs .hs-meta { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-family: "JetBrains Mono", monospace; color: var(--strong); }
+.hs-count { display: flex; align-items: baseline; gap: 8px; min-width: 116px; font-size: 13px; color: var(--muted); }
+.hs-cur { font: 800 40px/1 "Inter Tight", Inter, sans-serif; letter-spacing: -0.04em; color: var(--strong); }
+.hs-meta.is-tick .hs-cur { animation: hs-tick .32s steps(4); }
+@keyframes hs-tick { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.hs-rail { display: flex; gap: 6px; width: min(360px, 30vw); padding: 14px 0 22px; cursor: pointer; touch-action: none; user-select: none; }
+.hs-seg { position: relative; flex: 1; }
+.hs-seg i { display: block; height: 10px; border: 1.5px solid var(--line); transition: background-color .2s steps(2), border-color .2s steps(2); }
+.hs-seg em { position: absolute; left: 0; top: 16px; font: 500 10px/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .08em; color: var(--muted); opacity: .6; }
+.hs-seg.is-on i { background: #ffd400; border-color: #ffd400; }
+.hs-seg.is-on em { opacity: 1; color: var(--strong); }
+.hs-seg.is-first i { box-shadow: 0 -4px 0 -1px var(--strong); }
+.hs-rail:hover .hs-seg:not(.is-on) i { border-color: var(--muted); }
+.hs-name { margin: 0 auto 0 14px; font: 500 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-name::before { content: "▸ "; color: #ffd400; }
+.pf.light .hs-name::before { color: var(--strong); }
+.hs-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 1.5px solid var(--strong); background: transparent; color: var(--strong); cursor: pointer; transition: background-color .15s steps(2), color .15s steps(2); }
 .hs-btn:hover:not(:disabled) { background: #ffd400; border-color: #ffd400; color: #0a0a0a; }
+.hs-btn:active:not(:disabled) { transform: translate(2px, 2px); }
 .hs-btn:disabled { opacity: .3; cursor: default; }
+/* курсор «тягни» */
+.hs-cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+.hs-cursor > * { position: relative; }
+.hs-cursor { display: flex; align-items: center; gap: 8px; margin: -22px 0 0 -58px; height: 44px; padding: 0 14px; font: 700 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: #0a0a0a; background: #ffd400; box-shadow: 4px 4px 0 #0a0a0a; opacity: 0; scale: .4; transition: opacity .2s steps(3), scale .2s steps(3); }
+.hs-cursor.is-on { opacity: 1; scale: 1; }
+.hs-cursor span { transition: translate .2s steps(2); }
+.hs-cursor.is-drag span:first-child { translate: -5px 0; }
+.hs-cursor.is-drag span:last-child { translate: 5px 0; }
+.hs-cursor.is-drag { scale: .86; }
+#works.fx-hs .wins, #works.fx-hs .wins .win { cursor: none; }
 
 /* «Про мене»: слова проявляються під час читання */
 .fx-scrub .fx-sw { opacity: .2; transition: opacity .3s; }
