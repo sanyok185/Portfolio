@@ -267,7 +267,7 @@ if (leadModal) {
   const openLead = (type) => {
     if (type && leadForm) {
       const sel = leadForm.querySelector('select[name="type"]');
-      const opt = sel && [...sel.options].findIndex((o) => o.text === type);
+      const opt = sel && [...sel.options].findIndex((o) => o.text.replace(/\s+/g, " ") === type.replace(/\s+/g, " "));
       if (opt >= 0) {
         sel.selectedIndex = opt;
         sel._cs?.sync();

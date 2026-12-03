@@ -38,7 +38,7 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .dot-dev { color: var(--hl); }
 .pf.light .dot-dev { box-shadow: inset 0 -.32em 0 var(--y); }
 .nav { position: relative; display: flex; gap: 4px; margin: 0 auto; }
-.nav a { position: relative; padding: 10px 12px; font: 500 13px var(--f-m); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); transition: color .2s; }
+.nav a { position: relative; padding: 10px 12px; font: 500 14px var(--f-m); text-transform: uppercase; letter-spacing: .06em; color: var(--text); transition: color .2s; }
 .nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--y); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s var(--ease); }
 .nav a:hover, .nav a.is-active { color: var(--strong); }
 .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
@@ -51,8 +51,8 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 /* Перемикач мов і теми: активний сегмент жовтий */
 .lang { position: relative; gap: 0; padding: 3px; isolation: isolate; }
 .lang-opt { position: relative; z-index: 1; width: 36px; height: 34px; display: flex; align-items: center; justify-content: center; font: 700 12px var(--f-m); color: var(--muted); transition: color .25s; }
-.lang-opt.is-on { color: var(--ink); }
-.lang-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: 36px; border-radius: 2px; background: var(--y); transition: transform .35s var(--ease); }
+.lang-opt.is-on { color: var(--strong); }
+.lang-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: 36px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--strong); transition: transform .35s var(--ease); }
 .lang[data-lang="en"] .lang-thumb { transform: translateX(36px); }
 .lang:hover .lang-opt:not(.is-on) { color: var(--strong); }
 .lang[data-lang="ua"].switching .lang-thumb { transform: translateX(36px); }
@@ -62,7 +62,7 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .theme-switch { position: relative; display: inline-flex; align-items: center; padding: 3px; border-radius: var(--r); border: 1px solid var(--line); background: transparent; cursor: pointer; isolation: isolate; }
 .theme-switch:hover { border-color: var(--strong); }
 .ts-i { position: relative; z-index: 1; width: 34px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--muted); transition: color .25s; }
-.ts-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: 34px; border-radius: 2px; background: var(--y); transition: transform .35s var(--ease); }
+.ts-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: 34px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--strong); transition: transform .35s var(--ease); }
 .pf.dark .ts-thumb { transform: translateX(34px); }
 .pf.light .ts-sun, .pf.dark .ts-moon { color: var(--ink); }
 
@@ -88,7 +88,7 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--line); overflow-x: clip; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 390px); gap: clamp(40px, 5vw, 88px); align-items: start; }
 .hero-copy { min-width: 0; padding-top: clamp(8px, 2vw, 32px); container-type: inline-size; }
-.h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(30px, 6.3vw, 108px)/.95 var(--f-d); font-size: min(clamp(30px, 6.3vw, 108px), 11.4cqi); letter-spacing: -0.045em; text-transform: uppercase; color: var(--strong); }
+.h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(30px, 6.3vw, 108px)/.95 var(--f-d); font-size: min(clamp(30px, 6.3vw, 108px), 10.6cqi); letter-spacing: -0.022em; line-height: 1.04; text-transform: uppercase; color: var(--strong); }
 .h1 .acc { color: var(--y); }
 /* у світлій темі жовтому тексту потрібна чорна тінь, інакше на світлому фоні він не читається */
 .pf.light .h1 .acc { text-shadow: .045em .045em 0 var(--ink); }
@@ -478,7 +478,7 @@ html { scrollbar-color: #ffd400 #0a0a0a; }
   .tools { gap: 6px; }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .row2 { grid-template-columns: minmax(0, 1fr); }
-  .h1 { font-size: min(clamp(30px, 10.6vw, 72px), 11.4cqi); }
+  .h1 { font-size: min(clamp(30px, 10.6vw, 72px), 10.6cqi); }
   .hero-btns .btn { flex: 1 1 100%; }
   .hero-row .hero-btns { justify-self: stretch; }
   .extras { padding: 20px 16px; }

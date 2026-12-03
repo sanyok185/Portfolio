@@ -7,7 +7,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ===== Ретро-рух: без плавних «пливучих» ефектів, усе сходинками, як в інтерфейсах 90-х ===== */
 /* Перший екран довантажується блоками зверху вниз */
-.fx .hero-copy > * { clip-path: inset(0 0 100% 0); animation: fx-load .45s steps(6) forwards; animation-delay: .15s; }
+.fx .hero-copy > * { clip-path: inset(-0.4em -0.2em 100% -0.2em); animation: fx-load .45s steps(6) forwards; animation-delay: .15s; }
 .fx .hero-copy > :nth-child(2) { animation-delay: .45s; }
 @keyframes fx-blink-in { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: .3; } 100% { opacity: 1; } }
 @keyframes fx-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -80,7 +80,7 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 
 /* Блоки «довантажуються» зверху вниз сходинками, як картинка через модем */
-@keyframes fx-load { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fx-load { from { clip-path: inset(-0.4em -0.2em 100% -0.2em); } to { clip-path: inset(-0.4em -0.2em -0.3em -0.2em); } }
 /* до появи блок прихований через visibility, щоб браузер бачив його розмір і знав, коли він на екрані */
 .fx .rv:not(.fx-in) { visibility: hidden; }
 .fx .rv.fx-in { animation: fx-load .5s steps(6) both; animation-delay: calc(var(--d, 0) * 120ms + 150ms); }
