@@ -88,7 +88,7 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--line); overflow-x: clip; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 390px); gap: clamp(40px, 5vw, 88px); align-items: start; }
 .hero-copy { min-width: 0; padding-top: clamp(8px, 2vw, 32px); container-type: inline-size; }
-.h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(30px, 6.3vw, 108px)/.95 var(--f-d); font-size: min(clamp(30px, 7.4vw, 120px), 13.4cqi); letter-spacing: -0.022em; line-height: 1.04; text-transform: uppercase; color: var(--strong); }
+.h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(30px, 6.3vw, 108px)/.95 var(--f-d); font-size: min(clamp(30px, 7.4vw, 120px), 13.4cqi); letter-spacing: -0.006em; line-height: 1.04; text-transform: uppercase; color: var(--strong); }
 .h1 .acc { color: var(--y); }
 /* у світлій темі жовтому тексту потрібна чорна тінь, інакше на світлому фоні він не читається */
 .pf.light .h1 .acc { text-shadow: .045em .045em 0 var(--ink); }
