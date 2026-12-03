@@ -88,7 +88,9 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 390px); gap: clamp(40px, 5vw, 88px); align-items: start; }
 .hero-copy { min-width: 0; padding-top: clamp(8px, 2vw, 32px); }
 .h1 { margin: 0 0 clamp(32px, 4vw, 52px); font: 900 clamp(44px, 6.3vw, 108px)/.95 var(--f-d); letter-spacing: -0.045em; text-transform: uppercase; color: var(--strong); }
-.h1 .acc { color: var(--ink); background: linear-gradient(var(--y), var(--y)) 0 60% / 100% 84% no-repeat; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.h1 .acc { color: var(--y); }
+/* у світлій темі жовтий текст на світлому фоні не читається: чорний текст із жовтою смугою знизу */
+.pf.light .h1 .acc { color: var(--ink); background: linear-gradient(var(--y), var(--y)) 0 88% / 100% 26% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lead { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 20px); color: var(--text); }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 /* Під заголовком: текст, під ним кнопки */
