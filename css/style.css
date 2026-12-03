@@ -411,6 +411,7 @@ html { scrollbar-color: #ffd400 #0a0a0a; }
 
 /* ===== Privacy page ===== */
 .legal-page .tools { margin-left: auto; }
+.legal-page .hdr-in { display: flex; }
 .legal-page .hdr .lang { display: inline-flex; }
 .legal { padding: clamp(40px, 6vw, 80px) 0 var(--sec-y); }
 .legal-in { max-width: 820px; }
