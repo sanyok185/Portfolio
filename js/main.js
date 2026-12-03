@@ -284,7 +284,7 @@ if (leadModal) {
     setTimeout(() => {
       leadModal.classList.remove('closing');
       leadModal.close();
-    }, 260);
+    }, 320);
   };
   leadModal.addEventListener('close', () => lock(false));
   // Escape — з анімацією закриття
@@ -443,18 +443,6 @@ faqItems.forEach((d) =>
     if (d.open) faqItems.forEach((o) => o !== d && o.open && (o.open = false));
   })
 );
-
-// Поки тему не обрано вручну, сайт іде за системною і змінюється разом з нею
-const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
-sysDark.addEventListener?.('change', (e) => {
-  let saved = null;
-  try {
-    saved = localStorage.getItem('theme');
-  } catch (err) {}
-  if (saved || !root) return;
-  root.classList.remove('light', 'dark');
-  root.classList.add(e.matches ? 'dark' : 'light');
-});
 
 // Коли видно футер — ховаємо круглу кнопку Telegram
 const footEl = document.querySelector('.foot');

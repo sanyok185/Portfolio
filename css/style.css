@@ -321,23 +321,32 @@ html { scroll-behavior: smooth; }
 .cs-opt[aria-selected="true"] { font-weight: 700; }
 .cs-opt[aria-selected="true"] svg { opacity: 1; }
 
-/* ===== Попап із формою ===== */
-.lead-modal { width: min(620px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible; }
+/* ===== Попап із формою: чек, що виїжджає з принтера ===== */
+.lead-modal { width: min(620px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0 0 4px; border: 0; background: transparent; color: var(--text); overflow: clip; }
 .lead-modal::backdrop { background: rgba(0, 0, 0, .75); }
-.lead-box { position: relative; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 32px 36px; border: 1px solid var(--line); border-top: 6px solid var(--y); border-radius: var(--r); background: var(--card); }
+/* щілина принтера */
+.lead-modal::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 3; height: 16px; background: #0a0a0a; border: 2px solid #3a3933; }
+/* папір завжди світлий, в обох темах */
+.lead-box { --text: #2a2925; --strong: #0a0a0a; --muted: #66635a; --line: rgba(10, 10, 10, .28); --bg: #fff; --card: #fbfaf4; --hl: #0a0a0a;
+  position: relative; margin: 8px 14px 0; max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 34px 32px 44px; background: var(--card); color: var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 96% 100%, 92% calc(100% - 10px), 88% 100%, 84% calc(100% - 10px), 80% 100%, 76% calc(100% - 10px), 72% 100%, 68% calc(100% - 10px), 64% 100%, 60% calc(100% - 10px), 56% 100%, 52% calc(100% - 10px), 48% 100%, 44% calc(100% - 10px), 40% 100%, 36% calc(100% - 10px), 32% 100%, 28% calc(100% - 10px), 24% 100%, 20% calc(100% - 10px), 16% 100%, 12% calc(100% - 10px), 8% 100%, 4% calc(100% - 10px), 0 100%); }
 .lead-box::-webkit-scrollbar { display: none; }
-.lead-title { margin: 0 0 10px; padding-right: 48px; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; }
-.lead-sub { margin: 0 0 20px; font-size: 16px; color: var(--muted); }
+.lead-rc { display: grid; justify-items: center; gap: 2px; margin: 0 0 18px; padding-bottom: 16px; border-bottom: 2px dashed #0a0a0a; font: 500 12px/1.5 var(--f-m); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.lead-rc b { font-size: 16px; letter-spacing: .04em; color: #0a0a0a; }
+.lead-title { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; color: #0a0a0a; }
+.lead-sub { margin: 0 0 20px; padding-bottom: 20px; border-bottom: 2px dashed #0a0a0a; font-size: 16px; color: var(--muted); }
 .lead-box .form { flex: none; gap: 12px; }
-.lead-box .input { min-height: 46px; }
+.lead-box .input { min-height: 46px; border-color: rgba(10, 10, 10, .35); }
 .lead-box .area { height: 84px; min-height: 84px; }
-.lead-close { position: absolute; top: 18px; right: 18px; z-index: 2; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--strong); cursor: pointer; transition: background-color .2s, color .2s; }
-.lead-close:hover { background: var(--y); color: var(--ink); border-color: var(--y); }
-.lead-modal[open] .lead-box { animation: lead-in .3s var(--ease); }
-.lead-modal.closing .lead-box { animation: lead-out .2s ease-in forwards; }
-.lead-modal.closing::backdrop { opacity: 0; transition: opacity .2s; }
-@keyframes lead-in { from { opacity: 0; transform: translateY(16px); } }
-@keyframes lead-out { to { opacity: 0; transform: translateY(10px); } }
+.lead-box .btn-primary { border: 2px solid #0a0a0a; }
+.lead-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: #0a0a0a; cursor: pointer; transition: background-color .2s, color .2s; }
+.lead-close:hover { background: var(--y); border-color: #0a0a0a; }
+/* друк: папір виїжджає з щілини сходинками, при закритті ховається назад */
+.lead-modal[open] .lead-box { animation: lead-in .7s steps(9) both; }
+.lead-modal.closing .lead-box { animation: lead-out .3s steps(5) forwards; }
+.lead-modal.closing::backdrop { opacity: 0; transition: opacity .3s; }
+@keyframes lead-in { from { transform: translateY(-100%); } }
+@keyframes lead-out { to { transform: translateY(-100%); } }
 html.lead-open { overflow: hidden; }
 
 /* ===== Footer ===== */
@@ -480,7 +489,7 @@ html { scrollbar-color: #ffd400 #0a0a0a; }
   .final-box { padding: 28px 20px; }
   .faq-item summary { gap: 12px; padding: 20px 0; font-size: 17px; }
   .faq-a { padding: 0 0 22px; font-size: 16px; }
-  .lead-box { padding: 26px 18px 22px; }
+  .lead-box { margin: 8px 8px 0; padding: 26px 18px 40px; }
   .lead-close { top: 14px; right: 14px; }
   .legal-back { display: none; }
   .legal-sec p, .legal-sec li { font-size: 16px; }
