@@ -63,86 +63,80 @@
     if (e.persisted) wipe.classList.remove('is-enter', 'is-cover', 'is-leave');
   });
 
-  /* ---------- Роботи: горизонтальна галерея, що крутиться скролом ---------- */
+  /* ---------- Роботи: горизонтальна галерея, яку гортає сам відвідувач ---------- */
   const works = document.getElementById('works');
   const wins = works?.querySelector('.wins');
   const cards = wins ? [...wins.querySelectorAll('.win')] : [];
-  const hsQuery = window.matchMedia('(min-width: 992px) and (min-height: 640px)');
-  let hs = { on: false, dist: 0, top: 0, x: 0, skew: 0, last: 0 };
-  let meta = null;
+  const hsQuery = window.matchMedia('(min-width: 992px)');
   if (works && wins && cards.length > 2) {
-    meta = document.createElement('div');
+    const arr = (d) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const meta = document.createElement('div');
     meta.className = 'hs-meta';
-    meta.setAttribute('aria-hidden', 'true');
-    const total = String(cards.length).padStart(2, '0');
-    meta.innerHTML = `<span class="hs-num">01</span><span class="hs-bar"><i></i></span><span class="hs-total">${total}</span><span class="hs-hint">${isEn ? 'Scroll' : 'Гортайте'} →</span>`;
+    meta.innerHTML = `<span class="hs-bar" aria-hidden="true"><i></i></span>
+      <span class="hs-hint" aria-hidden="true">${isEn ? 'Drag or use the arrows' : 'Тягніть або гортайте стрілками'}</span>
+      <button class="hs-btn" type="button" data-dir="-1" aria-label="${isEn ? 'Previous projects' : 'Попередні проєкти'}">${arr('<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>')}</button>
+      <button class="hs-btn" type="button" data-dir="1" aria-label="${isEn ? 'Next projects' : 'Наступні проєкти'}">${arr('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>')}</button>`;
     wins.after(meta);
-    cards.forEach((c, i) => {
-      const n = document.createElement('span');
-      n.className = 'hs-idx';
-      n.setAttribute('aria-hidden', 'true');
-      n.textContent = String(i + 1).padStart(2, '0');
-      c.append(n);
+    wins.setAttribute('data-lenis-prevent-horizontal', '');
+    const bar = meta.querySelector('.hs-bar i');
+    const [prev, next] = meta.querySelectorAll('.hs-btn');
+    const update = () => {
+      const max = wins.scrollWidth - wins.clientWidth;
+      const p = max > 0 ? clamp(wins.scrollLeft / max, 0, 1) : 1;
+      const vis = max > 0 ? wins.clientWidth / wins.scrollWidth : 1;
+      bar.style.transform = `translateX(${(p * (1 - vis) * 100 / vis).toFixed(1)}%)`;
+      bar.style.width = `${(vis * 100).toFixed(1)}%`;
+      prev.disabled = wins.scrollLeft < 4;
+      next.disabled = wins.scrollLeft > max - 4;
+      meta.classList.toggle('is-done', wins.scrollLeft > 4);
+    };
+    meta.addEventListener('click', (e) => {
+      const b = e.target.closest('.hs-btn');
+      if (!b) return;
+      const dir = Number(b.dataset.dir);
+      const x = wins.scrollLeft;
+      const base = cards[0].offsetLeft;
+      const stops = cards.map((c) => c.offsetLeft - base);
+      const to = dir > 0 ? stops.find((s) => s > x + 5) : [...stops].reverse().find((s) => s < x - 5);
+      wins.scrollTo({ left: to ?? (dir > 0 ? wins.scrollWidth : 0), behavior: 'smooth' });
     });
-  }
-  const measureHs = () => {
-    if (!works || !wins) return;
-    const want = hsQuery.matches && cards.length > 2;
-    works.classList.toggle('fx-hs', want);
-    hs.on = want;
-    if (!want) {
-      works.style.height = '';
-      wins.style.transform = '';
-      cards.forEach((c) => {
-        c.style.scale = '';
-        c.querySelector('.win-view img')?.style.removeProperty('translate');
-      });
-      return;
-    }
-    const inner = works.querySelector('.wrap');
-    const pad = parseFloat(getComputedStyle(inner).paddingLeft) || 24;
-    const left = inner.getBoundingClientRect().left + pad;
-    const trackW = wins.scrollWidth;
-    hs.dist = Math.max(0, trackW - (window.innerWidth - left * 2));
-    works.style.height = `${hs.dist + vh()}px`;
-    hs.top = works.getBoundingClientRect().top + window.scrollY;
-  };
-  if (works && wins) {
-    measureHs();
-    hsQuery.addEventListener?.('change', measureHs);
-    window.addEventListener('resize', measureHs);
-    window.addEventListener('load', measureHs);
-    document.fonts?.ready.then(measureHs);
-    new ResizeObserver(() => {
-      // Позиція секції змінюється, коли щось вище міняє висоту
-      if (hs.on) hs.top = works.getBoundingClientRect().top + window.scrollY;
-    }).observe(document.body);
-  }
-  const hsFrame = () => {
-    if (!hs.on) return;
-    const p = hs.dist ? clamp((window.scrollY - hs.top) / hs.dist, 0, 1) : 0;
-    const target = -p * hs.dist;
-    const prev = hs.x;
-    hs.x = lerp(hs.x, target, lenis ? 1 : 0.2);
-    const v = hs.x - prev;
-    hs.skew = 0;
-    wins.style.transform = `translate3d(${hs.x.toFixed(1)}px,0,0) skewX(${hs.skew.toFixed(2)}deg)`;
-    const center = window.innerWidth / 2;
-    const active = Math.round(p * (cards.length - 1));
-    cards.forEach((c) => {
-      const r = c.getBoundingClientRect();
-      const mid = r.left + r.width / 2;
-      const d = (mid - center) / window.innerWidth;
-      c.style.scale = (1 - Math.min(Math.abs(d), 0.8) * 0.12).toFixed(3);
-      const img = c.querySelector('.win-view img');
-      if (img) img.style.translate = `${(d * -6).toFixed(2)}% 0`;
+    wins.addEventListener('scroll', update, { passive: true });
+
+    // Перетягування мишкою
+    let drag = null;
+    wins.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !works.classList.contains('fx-hs')) return;
+      drag = { x: e.clientX, left: wins.scrollLeft, moved: false };
     });
-    if (meta) {
-      meta.querySelector('.hs-num').textContent = String(active + 1).padStart(2, '0');
-      meta.querySelector('.hs-bar i').style.transform = `scaleX(${Math.max(p, 0.02)})`;
-      meta.classList.toggle('is-done', p > 0.02);
-    }
-  };
+    window.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; wins.classList.add('is-drag'); }
+      if (drag.moved) wins.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      // гасимо клік, який браузер шле після перетягування
+      wins.classList.remove('is-drag');
+      const stop = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+      wins.addEventListener('click', stop, { capture: true, once: true });
+      setTimeout(() => wins.removeEventListener('click', stop, { capture: true }), 50);
+    });
+    wins.addEventListener('dragstart', (e) => e.preventDefault());
+
+    const apply = () => {
+      works.classList.toggle('fx-hs', hsQuery.matches);
+      update();
+    };
+    apply();
+    hsQuery.addEventListener?.('change', apply);
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+  }
+  const hsFrame = () => {};
 
   /* ---------- «Про мене»: слова загоряються під час скролу ---------- */
   const about = document.querySelector('.ab2-body');

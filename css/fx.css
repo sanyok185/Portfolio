@@ -27,21 +27,24 @@ html.fx-pt::after { content: ""; position: fixed; inset: 0; z-index: 10002; back
 @keyframes fx-wipe-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fx-wipe-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
-/* Роботи: горизонтальна галерея на десктопі */
-.hs-meta, .hs-idx { display: none; }
-#works.fx-hs { padding: 0; overflow-x: clip; scroll-margin-top: 0; }
-#works.fx-hs > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 68px; }
-#works.fx-hs .head { margin-bottom: 32px; }
-#works.fx-hs .wins { display: flex; gap: 28px; width: max-content; will-change: transform; }
-#works.fx-hs .win { flex: none; width: clamp(380px, min(40vw, calc((100vh - 420px) * 1.6)), 700px); }
-#works.fx-hs .win-view img { scale: 1.12; }
-#works.fx-hs .hs-idx { display: block; position: absolute; right: 18px; bottom: 18px; z-index: 2; padding: 2px 6px; font: 700 12px "JetBrains Mono", monospace; color: #0a0a0a; background: #ffd400; pointer-events: none; }
-#works.fx-hs .hs-meta { display: flex; align-items: center; gap: 16px; margin-top: 28px; font: 700 13px "JetBrains Mono", monospace; color: var(--strong); }
+/* Роботи: горизонтальна галерея на десктопі, гортає сам відвідувач */
+.hs-meta { display: none; }
+#works.fx-hs { overflow-x: clip; }
+#works.fx-hs .wins { display: flex; gap: 28px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-right: calc(50% - 50vw); padding: 6px calc(50vw - 50%) 6px 0; cursor: grab; user-select: none; }
+#works.fx-hs .wins::-webkit-scrollbar { display: none; }
+#works.fx-hs .wins.is-drag { cursor: grabbing; }
+#works.fx-hs .wins.is-drag .win { pointer-events: none; }
+#works.fx-hs .win { flex: none; width: clamp(380px, 40vw, 640px); }
+#works.fx-hs .wins > .win:nth-child(n) { display: flex; }
+#works.fx-hs .wins img { -webkit-user-drag: none; }
+#works.fx-hs .hs-meta { display: flex; align-items: center; gap: 12px; margin-top: 28px; font: 700 13px "JetBrains Mono", monospace; color: var(--strong); }
 .hs-bar { position: relative; width: 220px; height: 3px; background: var(--line); overflow: hidden; }
-.hs-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(.02); background: #ffd400; }
-.hs-total { color: var(--muted); }
-.hs-hint { margin-left: auto; font: 500 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); transition: opacity .3s; }
+.hs-bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: #ffd400; transition: transform .15s linear; }
+.hs-hint { margin: 0 auto 0 16px; font: 500 12px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); transition: opacity .3s; }
 .hs-meta.is-done .hs-hint { opacity: 0; }
+.hs-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--strong); background: transparent; color: var(--strong); cursor: pointer; transition: background-color .15s steps(2), color .15s steps(2); }
+.hs-btn:hover:not(:disabled) { background: #ffd400; border-color: #ffd400; color: #0a0a0a; }
+.hs-btn:disabled { opacity: .3; cursor: default; }
 
 /* «Про мене»: слова проявляються під час читання */
 .fx-scrub .fx-sw { opacity: .2; transition: opacity .3s; }
@@ -76,7 +79,6 @@ html.fx-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .sb:hover .sb-mark:hover span { color: #0a0a0a; background: #ffd400; border-color: #ffd400; }
 
 /* Без нумерації: лишаємо тільки смугу прогресу галереї */
-#works.fx-hs .hs-idx, #works.fx-hs .hs-num, #works.fx-hs .hs-total { display: none; }
 
 
 /* Блоки «довантажуються» зверху вниз сходинками, як картинка через модем */
