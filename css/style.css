@@ -81,6 +81,7 @@ p, li, .sub, .lead, .win-cap, .tl-d, .faq-a { text-wrap: pretty; }
 
 /* ===== Section label ===== */
 .tag { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 500 12px var(--f-m); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.tag::before { content: ""; width: 10px; height: 10px; flex: none; background: var(--y); }
 .tag-n { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; font-weight: 700; color: var(--ink); background: var(--y); }
 
 /* ===== Hero: заголовок зліва, чек справа ===== */

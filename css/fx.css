@@ -12,8 +12,6 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes fx-blink-in { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: .3; } 100% { opacity: 1; } }
 @keyframes fx-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-/* Підписи секцій: «> назва» */
-.tag::before { content: ">"; color: var(--hl); font-weight: 700; }
 
 
 
